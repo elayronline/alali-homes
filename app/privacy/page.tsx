@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPage title="Privacy Policy" updated="2 November 2026">
+    <LegalPage title="Privacy Policy" updated="30 December 2026">
       <section>
         <h2>Who we are</h2>
         <p>
@@ -23,8 +23,8 @@ export default function PrivacyPolicy() {
       <section>
         <h2>What we collect</h2>
         <p>
-          The only personal data this website collects is what you type into our enquiry form.
-          That is:
+          The only personal data this website collects is what you type into one of our two
+          enquiry forms. On the form for landlords and agents, that is:
         </p>
         <ul>
           <li>your full name</li>
@@ -36,6 +36,24 @@ export default function PrivacyPolicy() {
           <li>whether the property is currently vacant and, if not, the date it will become vacant</li>
           <li>anything you write in the message box (optional)</li>
         </ul>
+        <p>
+          On the <a href="/need-homes">Need homes</a> form for organisations looking for homes,
+          that is:
+        </p>
+        <ul>
+          <li>the type of organisation you work for and its name</li>
+          <li>your name</li>
+          <li>your work email address</li>
+          <li>your phone number (optional)</li>
+          <li>where you need homes, how many people they are for and what type of homes you need</li>
+          <li>when you need the homes and how long for</li>
+          <li>your budget and whether it includes bills (optional)</li>
+          <li>anything you write in the message box (optional)</li>
+        </ul>
+        <p>
+          We do not need to know who will live in the homes at this stage. Please do not send us
+          their names, health details or other personal information through the form.
+        </p>
         <p>
           We do not collect personal data from you automatically. This website does not set cookies
           and does not load advertising or social media tracking scripts. We use Vercel Web
@@ -51,6 +69,10 @@ export default function PrivacyPolicy() {
           data and we do not share it with anyone for marketing purposes.
         </p>
         <p>
+          If you contact us on behalf of an organisation, we use your details to look for homes
+          that could suit what you need. We will ask you before we pass your details to a landlord.
+        </p>
+        <p>
           Our legal basis for this is that it is in our legitimate interests to respond to people
           who contact us, and that processing is necessary to take steps at your request before
           entering into an agreement.
@@ -60,7 +82,7 @@ export default function PrivacyPolicy() {
       <section>
         <h2>Who processes it</h2>
         <p>
-          When you submit the form, your details are delivered to our inbox by Web3Forms, a form
+          When you submit a form, your details are delivered to our inbox by Web3Forms, a form
           delivery service. This website is hosted by Vercel, which also provides the cookieless
           page-view analytics. Both act as processors on our behalf.
         </p>

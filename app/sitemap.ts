@@ -5,14 +5,16 @@ import { AREAS } from "@/lib/areas"
 // a build-time `new Date()` here would either lie or freeze at the last deploy.
 const HOME_UPDATED = "2026-11-17"
 const LEGAL_UPDATED = "2026-11-07"
+const PRIVACY_UPDATED = "2026-12-30"
 const COOKIES_UPDATED = "2026-09-08"
 const AREAS_UPDATED = "2026-11-17"
 const SERVICES_UPDATED = "2026-11-17"
+const NEED_HOMES_UPDATED = "2026-12-30"
 
 const SITE = "https://www.alalihomes.com"
 
 const services = ["hmo-guaranteed-rent", "corporate-lets"]
-const policies = ["privacy", "terms", "modern-slavery-statement", "complaints", "anti-bribery", "equality-diversity", "accessibility", "policies"]
+const policies = ["terms", "modern-slavery-statement", "complaints", "anti-bribery", "equality-diversity", "accessibility", "policies"]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -23,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    { url: `${SITE}/need-homes`, lastModified: new Date(NEED_HOMES_UPDATED), changeFrequency: "monthly", priority: 0.9 },
     ...AREAS.map((a) => ({
       url: `${SITE}/guaranteed-rent/${a.slug}`,
       lastModified: new Date(AREAS_UPDATED),
@@ -35,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
+    { url: `${SITE}/privacy`, lastModified: new Date(PRIVACY_UPDATED), changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/cookies`, lastModified: new Date(COOKIES_UPDATED), changeFrequency: "yearly", priority: 0.3 },
   ]
 }
