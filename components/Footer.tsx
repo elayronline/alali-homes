@@ -13,6 +13,7 @@ const serviceLinks = [
   { label: "HMO Guaranteed Rent", href: "/hmo-guaranteed-rent" },
   { label: "Corporate Lets", href: "/corporate-lets" },
   { label: "Property Management", href: "/#value" },
+  { label: "Need homes?", href: "/need-homes" },
 ]
 
 const legalLinks = [

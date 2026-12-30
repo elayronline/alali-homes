@@ -16,6 +16,9 @@ const navLinks = [
   { label: "FAQ", href: "faq" },
 ]
 
+/** A page of its own rather than a homepage section, so it is a plain link, not a NavItem. */
+const needHomes = { label: "Need homes?", href: "/need-homes" }
+
 /**
  * On the homepage: a button that smooth-scrolls to the section.
  * On any other page: a real link to /#section so the browser navigates and lands on it.
@@ -121,7 +124,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex xl:gap-8">
           {navLinks.map((link) => (
             <NavItem
               key={link.href}
@@ -137,6 +140,15 @@ export function Navbar() {
               {link.label}
             </NavItem>
           ))}
+          <Link
+            href={needHomes.href}
+            aria-current={pathname === needHomes.href ? "page" : undefined}
+            className={`font-body text-[0.78rem] font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-colors ${
+              pathname === needHomes.href ? "text-gold-deep" : "text-charcoal hover:text-gold-dark"
+            }`}
+          >
+            {needHomes.label}
+          </Link>
           <NavItem
             id="contact-form"
             onHome={onHome}
@@ -172,8 +184,8 @@ export function Navbar() {
         id="mobile-menu"
         role="region"
         aria-label="Mobile navigation"
-        className={`overflow-hidden bg-white transition-all duration-300 lg:hidden ${
-          mobileOpen ? "max-h-96" : "max-h-0"
+        className={`bg-white transition-all duration-300 lg:hidden ${
+          mobileOpen ? "max-h-[calc(100dvh-5rem)] overflow-y-auto" : "max-h-0 overflow-hidden"
         }`}
       >
         <div className="flex flex-col gap-4 border-t border-grey-200 px-6 py-6">
@@ -190,6 +202,16 @@ export function Navbar() {
               {link.label}
             </NavItem>
           ))}
+          <Link
+            href={needHomes.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={pathname === needHomes.href ? "page" : undefined}
+            className={`py-1 font-body text-base font-medium uppercase tracking-wide transition-colors hover:text-gold ${
+              pathname === needHomes.href ? "text-gold" : "text-charcoal"
+            }`}
+          >
+            {needHomes.label}
+          </Link>
           <NavItem
             id="contact-form"
             onHome={onHome}
