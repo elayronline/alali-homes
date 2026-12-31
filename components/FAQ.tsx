@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { motion } from "framer-motion"
-import { agentFAQs, landlordFAQs, type FAQItem } from "@/lib/faqs"
+import { landlordFAQs, type FAQItem } from "@/lib/faqs"
 
 function FAQAccordion({ item }: { item: FAQItem }) {
   const [open, setOpen] = useState(false)
@@ -41,7 +41,7 @@ function FAQAccordion({ item }: { item: FAQItem }) {
 }
 
 export function FAQ() {
-  const left = [...landlordFAQs.slice(0, 4), ...agentFAQs]
+  const left = landlordFAQs.slice(0, 4)
   const right = landlordFAQs.slice(4)
 
   return (
@@ -50,7 +50,7 @@ export function FAQ() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-4xl">
           <span className="eyebrow">Frequently Asked</span>
           <h2 className="display mt-5 text-[1.9rem] sm:text-[2.4rem] md:text-[2.9rem]">
-            Questions landlords &amp; <strong className="gold-text">agents ask us</strong>
+            Questions <strong className="gold-text">landlords ask us</strong>
           </h2>
         </motion.div>
 

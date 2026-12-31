@@ -13,6 +13,11 @@ export function HashScroll() {
     const go = () => {
       const id = window.location.hash.replace(/^#/, "")
       if (!id) return
+      // The agents section moved to its own page; keep old links working.
+      if (id === "agents") {
+        window.location.replace("/agents")
+        return
+      }
       // "instant", not "auto": auto defers to the global scroll-behavior CSS (smooth),
       // and a smooth scroll requested this early on load never runs.
       const jump = () => scrollToSection(id, "instant")

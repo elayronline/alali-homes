@@ -25,10 +25,10 @@ export const NEW_AREAS: Area[] = [
     inName: "Essex, Hertfordshire and Bedfordshire",
     kind: "region",
     summary: "Essex, Hertfordshire and Bedfordshire, including Luton and Southend-on-Sea",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Essex, Hertfordshire and Bedfordshire.",
+    strap: "Guaranteed rent for landlords in Essex, Hertfordshire and Bedfordshire, paid every month of the agreed lease term.",
     intro: [
       "In the East of England we cover all of Essex, including Southend-on-Sea and Thurrock; all of Hertfordshire; and Bedfordshire, including Luton, Bedford and Central Bedfordshire. These are the commuter counties immediately north and east of London, with fast lines into Liverpool Street, Fenchurch Street, King's Cross, St Pancras and Euston.",
-      "Alali Homes leases properties across these counties on 3 to 5 year corporate lets. You receive a fixed rent every month, occupied or not, and we provide full property management for the whole term. Each county has its own page with the local detail.",
+      "Alali Homes leases properties across these counties on corporate lets. You receive a fixed rent every month, occupied or not, and we provide full property management for the whole term. Each county has its own page with the local detail.",
     ],
     stock: stock(
       "Southend-on-Sea, Luton, Colchester, Chelmsford and Watford",
@@ -56,7 +56,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Southend-on-Sea, Chelmsford, Colchester, Basildon and across Essex.",
     intro: [
       "Essex runs from the London fringe at Epping Forest, Brentwood and Thurrock out to Chelmsford, Colchester and the coast at Southend-on-Sea and Clacton-on-Sea, with the c2c and Great Eastern lines carrying commuters into the City. It has a large stock of family houses, flats and HMOs, and many landlords managing them from a distance.",
-      "Alali Homes leases properties across Essex on 3 to 5 year corporate lets. You hand over the keys once, receive a fixed rent every month whether the property is occupied or not, and we manage everything for the term.",
+      "Alali Homes leases properties across Essex on corporate lets. You hand over the keys once, receive a fixed rent every month whether the property is occupied or not, and we manage everything for the term.",
     ],
     stock: stock(
       "Southend-on-Sea, Colchester, Chelmsford and Basildon",
@@ -82,7 +82,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Watford, St Albans, Stevenage, Hemel Hempstead and across Hertfordshire.",
     intro: [
       "Hertfordshire sits immediately north of London, with fast lines into Euston, King's Cross, St Pancras and Liverpool Street from towns such as Watford, St Albans, Stevenage, Hemel Hempstead, Hatfield and Cheshunt. Rents are high and an empty month is expensive.",
-      "Alali Homes leases properties across all of Hertfordshire on 3 to 5 year corporate lets. We pay you a fixed rent every month, occupied or not, and manage the property fully for the whole term.",
+      "Alali Homes leases properties across all of Hertfordshire on corporate lets. We pay you a fixed rent every month, occupied or not, and manage the property fully for the whole term.",
     ],
     stock: stock(
       "Watford, St Albans, Stevenage and Hatfield",
@@ -108,7 +108,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Luton, Bedford, Dunstable and Leighton Buzzard.",
     intro: [
       "Bedfordshire covers Luton, with Thameslink trains into central London, Bedford on the Midland Main Line, and the Central Bedfordshire towns of Dunstable, Houghton Regis, Leighton Buzzard, Biggleswade and Flitwick. Luton and Bedford in particular have large rental markets.",
-      "Alali Homes leases properties across Bedfordshire on 3 to 5 year corporate lets. You receive a fixed rent every month, and we look after the property and the tenants in it throughout the lease.",
+      "Alali Homes leases properties across Bedfordshire on corporate lets. You receive a fixed rent every month, and we look after the property and the tenants in it throughout the lease.",
     ],
     stock: stock("Luton and Bedford", "Luton, Bedford, Dunstable and Leighton Buzzard", "Luton, Bedford and the towns on the Thameslink line"),
     placesLabel: "Towns we cover in Bedfordshire",
@@ -127,10 +127,10 @@ export const NEW_AREAS: Area[] = [
     inName: "the South West",
     kind: "region",
     summary: "Bristol, Gloucestershire, Somerset, Wiltshire, Dorset, Devon and Cornwall",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Bristol, Bath, Plymouth, Exeter, Bournemouth, Swindon and across the South West.",
+    strap: "Guaranteed rent for landlords in Bristol, Bath, Plymouth, Exeter, Bournemouth, Swindon and across the South West, paid every month of the agreed lease term.",
     intro: [
       "We cover the whole of the South West: Bristol and South Gloucestershire; Gloucestershire, including Gloucester and Cheltenham; Somerset, Bath and North Somerset; Wiltshire and Swindon; Dorset and Bournemouth, Christchurch and Poole; Devon, Plymouth and Torbay; and Cornwall and the Isles of Scilly.",
-      "The region has strong rental markets in its cities and a large stock of houses and flats in its coastal and market towns. Alali Homes leases properties across it on 3 to 5 year corporate lets: you receive a fixed rent every month, occupied or not, and we provide full property management for the whole term. Each county has its own page with the local detail.",
+      "The region has strong rental markets in its cities and a large stock of houses and flats in its coastal and market towns. Alali Homes leases properties across it on corporate lets: you receive a fixed rent every month, occupied or not, and we provide full property management for the whole term. Each county has its own page with the local detail.",
     ],
     stock: stock(
       "Bristol, Bath, Plymouth, Exeter and Bournemouth",
@@ -158,7 +158,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Gloucester, Cheltenham, Stroud, Tewkesbury and the Cotswolds.",
     intro: [
       "Gloucestershire runs along the M5 from Gloucester and Cheltenham to Stroud and Tewkesbury, with the Cotswolds to the east and the Forest of Dean across the Severn. Gloucester and Cheltenham have the county's largest rental markets.",
-      "Alali Homes leases properties across all of Gloucestershire on 3 to 5 year corporate lets. We pay you a fixed rent every month and manage the property fully for the whole term.",
+      "Alali Homes leases properties across all of Gloucestershire on corporate lets. We pay you a fixed rent every month and manage the property fully for the whole term.",
     ],
     stock: stock("Gloucester and Cheltenham", "Gloucester, Cheltenham, Stroud and Tewkesbury", "Gloucester and Cheltenham town centres"),
     placesLabel: "Towns we cover in Gloucestershire",
@@ -177,7 +177,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Bath, Taunton, Weston-super-Mare, Yeovil and Bridgwater.",
     intro: [
       "Our Somerset coverage takes in Bath and North East Somerset, North Somerset, including Weston-super-Mare and Clevedon, and Somerset itself, from Taunton and Bridgwater to Yeovil, Frome and Wells.",
-      "Alali Homes leases properties across these areas on 3 to 5 year corporate lets. You receive a fixed rent every month, occupied or not, and we look after the property for the whole term.",
+      "Alali Homes leases properties across these areas on corporate lets. You receive a fixed rent every month, occupied or not, and we look after the property for the whole term.",
     ],
     stock: stock("Bath, Taunton and Weston-super-Mare", "Taunton, Bridgwater, Yeovil, Weston-super-Mare and Frome", "Bath, Taunton and Weston-super-Mare"),
     placesLabel: "Towns we cover in Somerset",
@@ -196,7 +196,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Swindon, Salisbury, Chippenham and Trowbridge.",
     intro: [
       "Wiltshire covers Swindon, on the M4 and the Great Western main line, and the rest of the county from Chippenham, Trowbridge and Devizes to Salisbury in the south.",
-      "Alali Homes leases properties across Wiltshire and Swindon on 3 to 5 year corporate lets. We pay you a fixed rent every month and manage everything for the whole term.",
+      "Alali Homes leases properties across Wiltshire and Swindon on corporate lets. We pay you a fixed rent every month and manage everything for the whole term.",
     ],
     stock: stock("Swindon and Salisbury", "Swindon, Chippenham, Trowbridge and Salisbury", "Swindon and Salisbury town centres"),
     placesLabel: "Towns we cover in Wiltshire",
@@ -215,7 +215,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Bournemouth, Poole, Christchurch, Weymouth and across Dorset.",
     intro: [
       "Dorset covers the Bournemouth, Christchurch and Poole conurbation on the coast and the rest of the county, from Weymouth and Dorchester to Bridport, Wimborne and Shaftesbury.",
-      "Alali Homes leases properties across Dorset on 3 to 5 year corporate lets. You receive a fixed rent every month, and we provide full property management for the whole term.",
+      "Alali Homes leases properties across Dorset on corporate lets. You receive a fixed rent every month, and we provide full property management for the whole term.",
     ],
     stock: stock("Bournemouth, Poole and Weymouth", "Bournemouth, Poole, Christchurch, Weymouth and Dorchester", "Bournemouth and Poole town centres"),
     placesLabel: "Towns we cover in Dorset",
@@ -223,7 +223,7 @@ export const NEW_AREAS: Area[] = [
     licensing: "Bournemouth, Poole and Dorset",
     faq: {
       q: "Do you take on former holiday lets on the Dorset coast?",
-      a: "Often, yes. A former holiday let is usually furnished and compliant, which makes the handover straightforward. We would take it on as a long-term corporate let with a fixed monthly rent, not as a holiday let.",
+      a: "Often, yes. A former holiday let is usually furnished and compliant, which makes the handover straightforward. We would take it on as a corporate let with a fixed monthly rent, not as a holiday let.",
     },
   }),
   county({
@@ -234,7 +234,7 @@ export const NEW_AREAS: Area[] = [
     strap: "Guaranteed rent on corporate leases for landlords in Plymouth, Exeter, Torbay, Barnstaple and across Devon.",
     intro: [
       "Devon has two cities, Plymouth and Exeter, plus Torbay (Torquay and Paignton) on the south coast, Barnstaple and Bideford in the north, and market towns such as Newton Abbot, Exmouth and Tiverton.",
-      "Alali Homes leases properties across all of Devon on 3 to 5 year corporate lets. We pay you a fixed rent every month, occupied or not, and manage the property fully for the whole term.",
+      "Alali Homes leases properties across all of Devon on corporate lets. We pay you a fixed rent every month, occupied or not, and manage the property fully for the whole term.",
     ],
     stock: stock("Plymouth, Exeter and Torbay", "Plymouth, Exeter, Torquay, Paignton, Newton Abbot and Barnstaple", "Plymouth and Exeter city centres"),
     placesLabel: "Towns we cover in Devon",
@@ -252,8 +252,8 @@ export const NEW_AREAS: Area[] = [
     parent: "south-west",
     strap: "Guaranteed rent on corporate leases for landlords in Truro, Falmouth, Newquay, St Austell and across Cornwall.",
     intro: [
-      "Cornwall runs from Saltash and Bodmin to Truro, Falmouth, Newquay, St Austell, Camborne and Penzance, and our coverage also includes the Isles of Scilly. Many landlords here own property at a distance, and a long-term let with one company is a simple alternative to managing it themselves.",
-      "Alali Homes leases properties across Cornwall on 3 to 5 year corporate lets. You receive a fixed rent every month for the whole term, and we manage the property throughout.",
+      "Cornwall runs from Saltash and Bodmin to Truro, Falmouth, Newquay, St Austell, Camborne and Penzance, and our coverage also includes the Isles of Scilly. Many landlords here own property at a distance, and a let with one company is a simple alternative to managing it themselves.",
+      "Alali Homes leases properties across Cornwall on corporate lets. You receive a fixed rent every month for the whole term, and we manage the property throughout.",
     ],
     stock: stock("Truro, Falmouth and Newquay", "Truro, St Austell, Camborne, Redruth and Bodmin", "Truro, Falmouth and Penzance"),
     placesLabel: "Towns we cover in Cornwall",
@@ -261,7 +261,7 @@ export const NEW_AREAS: Area[] = [
     licensing: "Cornwall",
     faq: {
       q: "My property in Cornwall is a holiday let. Can you take it on?",
-      a: "Often, yes. We would take it on as a long-term corporate let with a fixed monthly rent, not as a holiday let, and assess it individually before making a written offer.",
+      a: "Often, yes. We would take it on as a corporate let with a fixed monthly rent, not as a holiday let, and assess it individually before making a written offer.",
     },
   }),
 
@@ -271,10 +271,10 @@ export const NEW_AREAS: Area[] = [
     name: "Wales",
     inName: "Wales",
     kind: "region",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in the South Wales Valleys, west Wales, mid Wales and north Wales.",
+    strap: "Guaranteed rent for landlords in the South Wales Valleys, west Wales, mid Wales and north Wales, paid every month of the agreed lease term.",
     intro: [
       "In Wales we cover Bridgend, Caerphilly, Merthyr Tydfil, Rhondda Cynon Taf, Neath Port Talbot, the Vale of Glamorgan, Torfaen, Blaenau Gwent and Monmouthshire in the south; Carmarthenshire, Pembrokeshire and Ceredigion in the west; Powys in mid Wales; and Gwynedd, the Isle of Anglesey, Conwy, Flintshire and Wrexham in the north.",
-      "Alali Homes leases properties across these areas on 3 to 5 year corporate lets. You receive a fixed rent every month, occupied or not, and we provide full property management for the whole term.",
+      "Alali Homes leases properties across these areas on corporate lets. You receive a fixed rent every month, occupied or not, and we provide full property management for the whole term.",
     ],
     stock: stock(
       "Bridgend, Pontypridd, Llanelli, Wrexham and Bangor",

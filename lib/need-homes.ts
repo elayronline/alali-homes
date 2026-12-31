@@ -20,8 +20,9 @@ export const NEED_HOMES = {
   description:
     "Need homes for staff, contractors, families or residents? Tell us where, when and how long for, and we will look for homes to suit.",
   eyebrow: "Homes for Organisations",
-  strap: "Tell us where, when and how long for, and we will look for homes to suit.",
+  strap: "Contact us to see if we have a property available in your area. Tell us where, when and how long for, and we will look for homes to suit.",
   cta: "Tell us what you need",
+  terms: ["Term and rent agreed with you", "Whole properties, from studios to blocks"],
 }
 
 export const WHO_WE_WORK_WITH = [

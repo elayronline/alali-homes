@@ -1,61 +1,72 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Logo } from "./Logo"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { LET_CHOICE, NEED_CHOICE } from "@/components/ContactChoices"
 import { scrollToSection } from "@/lib/smoothScroll"
 
-const navLinks = [
-  { label: "Landlords", href: "landlords" },
-  { label: "Properties", href: "properties" },
-  { label: "Areas", href: "areas" },
-  { label: "Agents", href: "agents" },
-  { label: "How It Works", href: "process" },
-  { label: "About", href: "about" },
-  { label: "FAQ", href: "faq" },
+const NEED_HOMES = "/need-homes"
+/** Pages with their own form and FAQ under the same ids, so homepage section links must leave them. */
+const OWN_SECTIONS = [NEED_HOMES, "/agents"]
+
+/** Everything a landlord might look for, grouped so the top level stays short. */
+const landlordLinks = [
+  { label: "Guaranteed rent", href: "/#landlords" },
+  { label: "HMO guaranteed rent", href: "/hmo-guaranteed-rent" },
+  { label: "Corporate lets", href: "/corporate-lets" },
+  { label: "How it works", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
 ]
 
-/** A page of its own rather than a homepage section, so it is a plain link, not a NavItem. */
-const needHomes = { label: "Need homes?", href: "/need-homes" }
+const pageLinks = [
+  { label: "Need homes?", href: NEED_HOMES },
+  { label: "Agents", href: "/agents" },
+  { label: "Areas", href: "/areas" },
+  { label: "About", href: "/#about" },
+]
+
+const LANDLORD_SECTIONS = ["landlords", "properties", "process", "faq"]
 
 /**
- * On the homepage: a button that smooth-scrolls to the section.
- * On any other page: a real link to /#section so the browser navigates and lands on it.
- * Sub-pages that have the section themselves (e.g. #contact / #process on area pages)
- * still scroll in place.
+ * A menu link. Links to a homepage section (/#id) scroll in place when the current page has
+ * that section, and otherwise do a full navigation: client-side routing with a hash was
+ * dropping the first click after load. Pages in OWN_SECTIONS reuse some of the ids for their
+ * own content, so section links always leave them.
  */
-function NavItem({
-  id,
-  onHome,
-  onNav,
+function MenuLink({
+  href,
+  onNavigate,
   className,
+  current,
   children,
 }: {
-  id: string
-  onHome: boolean
-  onNav: (id: string) => void
+  href: string
+  onNavigate: () => void
   className: string
+  current?: boolean
   children: React.ReactNode
 }) {
-  if (onHome) {
+  const pathname = usePathname()
+  if (!href.includes("#")) {
     return (
-      <button type="button" onClick={() => onNav(id)} className={className}>
+      <Link href={href} onClick={onNavigate} className={className} aria-current={current ? "page" : undefined}>
         {children}
-      </button>
+      </Link>
     )
   }
-  // Plain anchor on purpose: a full navigation to /#id is the one thing that
-  // reliably lands on the section from every page. Client-side routing with a
-  // hash was dropping the first click after load.
+  const [page, id] = href.split("#")
   return (
     <a
-      href={`/#${id}`}
+      href={href}
       className={className}
       onClick={(e) => {
-        if (document.getElementById(id)) {
+        onNavigate()
+        const here = page === NEED_HOMES ? pathname === NEED_HOMES : !OWN_SECTIONS.includes(pathname)
+        if (here && document.getElementById(id)) {
           e.preventDefault()
-          onNav(id)
+          scrollToSection(id)
         }
       }}
     >
@@ -64,21 +75,29 @@ function NavItem({
   )
 }
 
+const chevron = (open: boolean) => (
+  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
+    <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+type OpenMenu = "landlords" | "contact" | null
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null)
   const [activeSection, setActiveSection] = useState("")
+  const barRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
   const onHome = pathname === "/"
-  // Light navbar on every page; it only gains blur and a shadow once scrolled.
-  const onDark = false
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 50)
 
       // Active section detection
-      const sections = ["landlords", "agents", "process", "about", "faq", "contact"]
+      const sections = ["landlords", "properties", "areas", "process", "about", "faq", "contact"]
       const navHeight = 100
       let current = ""
       for (const id of sections) {
@@ -102,13 +121,57 @@ export function Navbar() {
     return () => { document.body.style.overflow = "" }
   }, [mobileOpen])
 
-  const handleNav = (id: string) => {
+  // An open dropdown closes on Escape (focus goes back to its button) or a click elsewhere
+  useEffect(() => {
+    if (!openMenu) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      setOpenMenu(null)
+      document.getElementById(`menu-button-${openMenu}`)?.focus()
+    }
+    const onPointer = (e: PointerEvent) => {
+      if (!barRef.current?.contains(e.target as Node)) setOpenMenu(null)
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("pointerdown", onPointer)
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("pointerdown", onPointer)
+    }
+  }, [openMenu])
+
+  const close = () => {
     setMobileOpen(false)
-    scrollToSection(id)
+    setOpenMenu(null)
   }
+  const toggle = (menu: OpenMenu) => setOpenMenu((m) => (m === menu ? null : menu))
+
+  const isActive = (href: string) => {
+    if (href === "/areas") return pathname === "/areas" || pathname.startsWith("/guaranteed-rent/") || (onHome && activeSection === "areas")
+    if (!href.includes("#")) return pathname === href
+    return onHome && activeSection === href.split("#")[1]
+  }
+  const landlordsActive =
+    pathname === "/hmo-guaranteed-rent" || pathname === "/corporate-lets" || (onHome && LANDLORD_SECTIONS.includes(activeSection))
+
+  const contactChoices = [
+    { ...LET_CHOICE, hint: "For landlords" },
+    { ...NEED_CHOICE, href: `${NEED_HOMES}#contact-form`, hint: "For organisations" },
+  ]
+
+  const topLink = (active: boolean) =>
+    `cursor-pointer whitespace-nowrap font-body text-[0.78rem] font-medium uppercase tracking-[0.12em] transition-colors ${
+      active ? "text-gold-deep" : "text-charcoal hover:text-gold-dark"
+    }`
+  const panel = (open: boolean) =>
+    `absolute top-full rounded-xl border border-gold/20 bg-white p-2 shadow-[0_30px_60px_-30px_rgba(13,13,13,0.4)] transition-all duration-200 ${
+      open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+    }`
+  const panelItem = "block rounded-lg px-4 py-2.5 transition-colors hover:bg-gold-pale/50"
 
   return (
     <nav
+      aria-label="Main"
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
         scrolled ? "bg-white/92 shadow-sm" : "bg-white/80"
       }`}
@@ -120,43 +183,61 @@ export function Navbar() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" onClick={(e) => { if (onHome) { e.preventDefault(); scrollToSection("hero") } }} className="cursor-pointer" aria-label="Alali Homes home">
-          <Logo variant={onDark ? "light" : "dark"} />
+          <Logo variant="dark" />
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden items-center gap-5 lg:flex xl:gap-8">
-          {navLinks.map((link) => (
-            <NavItem
-              key={link.href}
-              id={link.href}
-              onHome={onHome}
-              onNav={handleNav}
-              className={`cursor-pointer font-body text-[0.78rem] font-medium uppercase tracking-[0.12em] transition-colors ${
-                onDark
-                  ? activeSection === link.href ? "text-gold-light" : "text-white/80 hover:text-white"
-                  : activeSection === link.href ? "text-gold-deep" : "text-charcoal hover:text-gold-dark"
-              }`}
+        <div
+          ref={barRef}
+          className="hidden items-center gap-8 lg:flex xl:gap-10"
+          onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null) }}
+        >
+          <div className="relative">
+            <button
+              id="menu-button-landlords"
+              type="button"
+              onClick={() => toggle("landlords")}
+              aria-expanded={openMenu === "landlords"}
+              aria-controls="menu-landlords"
+              className={`flex items-center gap-1.5 ${topLink(landlordsActive || openMenu === "landlords")}`}
             >
-              {link.label}
-            </NavItem>
+              Landlords {chevron(openMenu === "landlords")}
+            </button>
+            <div id="menu-landlords" className={`${panel(openMenu === "landlords")} -left-4 mt-9 w-60`}>
+              {landlordLinks.map((l) => (
+                <MenuLink key={l.href} href={l.href} onNavigate={close} current={pathname === l.href} className={`${panelItem} font-body text-[0.92rem] ${pathname === l.href ? "text-gold-deep" : "text-charcoal"}`}>
+                  {l.label}
+                </MenuLink>
+              ))}
+            </div>
+          </div>
+
+          {pageLinks.map((l) => (
+            <MenuLink key={l.href} href={l.href} onNavigate={close} current={pathname === l.href} className={topLink(isActive(l.href))}>
+              {l.label}
+            </MenuLink>
           ))}
-          <Link
-            href={needHomes.href}
-            aria-current={pathname === needHomes.href ? "page" : undefined}
-            className={`font-body text-[0.78rem] font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-colors ${
-              pathname === needHomes.href ? "text-gold-deep" : "text-charcoal hover:text-gold-dark"
-            }`}
-          >
-            {needHomes.label}
-          </Link>
-          <NavItem
-            id="contact-form"
-            onHome={onHome}
-            onNav={handleNav}
-            className="btn btn-gold !px-6 !py-2.5 !text-[0.78rem] uppercase !tracking-[0.12em]"
-          >
-            Get In Touch
-          </NavItem>
+
+          <div className="relative">
+            <button
+              id="menu-button-contact"
+              type="button"
+              onClick={() => toggle("contact")}
+              aria-expanded={openMenu === "contact"}
+              aria-controls="menu-contact"
+              className="btn btn-gold !px-6 !py-2.5 !text-[0.78rem] uppercase !tracking-[0.12em]"
+            >
+              Get In Touch {chevron(openMenu === "contact")}
+            </button>
+            <div id="menu-contact" className={`${panel(openMenu === "contact")} right-0 mt-7 w-72`}>
+              {contactChoices.map((c) => (
+                <MenuLink key={c.href} href={c.href} onNavigate={close} className={panelItem}>
+                  <span className="block font-display text-[0.95rem] font-semibold text-charcoal">{c.label}</span>
+                  <span className="mt-0.5 block font-body text-[0.82rem] text-grey-600">{c.hint}</span>
+                </MenuLink>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Mobile hamburger */}
@@ -167,15 +248,9 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
         >
-          <span
-            className={`block h-0.5 w-6 transition-all ${onDark ? "bg-white" : "bg-charcoal"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
-          />
-          <span
-            className={`block h-0.5 w-6 transition-all ${onDark ? "bg-white" : "bg-charcoal"} ${mobileOpen ? "opacity-0" : ""}`}
-          />
-          <span
-            className={`block h-0.5 w-6 transition-all ${onDark ? "bg-white" : "bg-charcoal"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
-          />
+          <span className={`block h-0.5 w-6 bg-charcoal transition-all ${mobileOpen ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-charcoal transition-all ${mobileOpen ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-charcoal transition-all ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </div>
 
@@ -185,41 +260,32 @@ export function Navbar() {
         role="region"
         aria-label="Mobile navigation"
         className={`bg-white transition-all duration-300 lg:hidden ${
-          mobileOpen ? "max-h-[calc(100dvh-5rem)] overflow-y-auto" : "max-h-0 overflow-hidden"
+          mobileOpen ? "visible max-h-[calc(100dvh-4.5rem)] overflow-y-auto" : "invisible max-h-0 overflow-hidden"
         }`}
       >
-        <div className="flex flex-col gap-4 border-t border-grey-200 px-6 py-6">
-          {navLinks.map((link) => (
-            <NavItem
-              key={link.href}
-              id={link.href}
-              onHome={onHome}
-              onNav={handleNav}
-              className={`cursor-pointer text-left font-body text-base font-medium uppercase tracking-wide transition-colors hover:text-gold py-1 ${
-                activeSection === link.href ? "text-gold" : "text-charcoal"
-              }`}
-            >
-              {link.label}
-            </NavItem>
-          ))}
-          <Link
-            href={needHomes.href}
-            onClick={() => setMobileOpen(false)}
-            aria-current={pathname === needHomes.href ? "page" : undefined}
-            className={`py-1 font-body text-base font-medium uppercase tracking-wide transition-colors hover:text-gold ${
-              pathname === needHomes.href ? "text-gold" : "text-charcoal"
-            }`}
-          >
-            {needHomes.label}
-          </Link>
-          <NavItem
-            id="contact-form"
-            onHome={onHome}
-            onNav={handleNav}
-            className="mt-2 block w-full cursor-pointer rounded-sm bg-gold py-3 text-center font-body text-sm font-semibold uppercase tracking-wide text-white transition-all hover:bg-gold-dark"
-          >
-            Get In Touch
-          </NavItem>
+        <div className="border-t border-grey-200 px-6 pt-5 pb-6">
+          <p className="font-body text-base font-medium uppercase tracking-wide text-charcoal">Landlords</p>
+          <div className="mt-1 grid grid-cols-2 gap-x-4 border-b border-gold/15 pb-3">
+            {landlordLinks.map((l) => (
+              <MenuLink key={l.href} href={l.href} onNavigate={close} current={pathname === l.href} className={`flex items-center font-body text-[0.92rem] ${pathname === l.href ? "text-gold-deep" : "text-grey-600"}`}>
+                {l.label}
+              </MenuLink>
+            ))}
+          </div>
+          <div className="mt-2 flex flex-col">
+            {pageLinks.map((l) => (
+              <MenuLink key={l.href} href={l.href} onNavigate={close} current={pathname === l.href} className={`flex items-center font-body text-base font-medium uppercase tracking-wide ${isActive(l.href) ? "text-gold-deep" : "text-charcoal"}`}>
+                {l.label}
+              </MenuLink>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3">
+            {contactChoices.map((c, i) => (
+              <MenuLink key={c.href} href={c.href} onNavigate={close} className={`btn w-full ${i === 0 ? "btn-gold" : "btn-outline-dark"}`}>
+                {c.label}
+              </MenuLink>
+            ))}
+          </div>
         </div>
       </div>
     </nav>

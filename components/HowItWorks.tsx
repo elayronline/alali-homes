@@ -80,7 +80,7 @@ export function HowItWorks() {
           className="mt-14 text-center"
         >
           <button onClick={() => scrollToSection("contact-form")} className="btn btn-gold btn-arrow">
-            Get Started
+            Get a Guaranteed Rent Offer
           </button>
           <p className="mt-4 font-body text-[0.8rem] font-light text-grey-500">
             No commitment. We&apos;ll be in touch to talk it through.

@@ -21,7 +21,7 @@ export function MidPageCTA() {
           </p>
         </div>
         <button onClick={() => scrollToSection("contact-form")} className="btn btn-gold btn-arrow shrink-0">
-          Get My Rent Offer
+          Get a Guaranteed Rent Offer
         </button>
       </motion.div>
     </section>
