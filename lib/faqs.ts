@@ -53,13 +53,33 @@ export const landlordFAQs: FAQItem[] = [
 
 export const agentFAQs: FAQItem[] = [
   {
-    question: "Do you compete with letting agents?",
-    answer:
-      "No. We take properties on corporate leases. We don't list on Rightmove or compete for management instructions. We work with agents to offer landlords a guaranteed rent option, and you earn a referral fee for every property we take on.",
-  },
-  {
     question: "How does the referral work?",
     answer:
-      "You introduce the landlord. We handle everything from assessment to signing the lease. Referral terms are agreed in writing upfront. Agents are expected to disclose any referral arrangement to their client in line with the Estate Agents Act 1979.",
+      "You introduce the landlord, and we handle everything from assessing the property to signing the lease. We make a written guaranteed rent offer where the property is a good fit.",
+  },
+  {
+    question: "How much is the referral fee?",
+    answer:
+      "The fee, and when it is paid, are agreed with you in writing upfront. You earn it for every property we take on.",
+  },
+  {
+    question: "Which properties can I refer?",
+    answer:
+      "Studios and 1-bed flats, 2 and 3 bed houses and flats, 4+ bed homes, licensed HMOs of any size, whole blocks of flats, and converted buildings such as former care homes, hotels and offices.",
+  },
+  {
+    question: "Which areas do you cover?",
+    answer:
+      "London, the South East, the East of England, the South West, Wales, the Midlands, the North West, Yorkshire and the Humber, and the North East. Coverage can vary by postcode, so send us the address and we will confirm.",
+  },
+  {
+    question: "Do you compete with letting agents?",
+    answer:
+      "No. We lease properties ourselves. We do not list on Rightmove or compete for management instructions.",
+  },
+  {
+    question: "Do I need to tell my landlord about the referral fee?",
+    answer:
+      "Yes. Agents are expected to disclose any referral arrangement to their client in line with the Estate Agents Act 1979.",
   },
 ]

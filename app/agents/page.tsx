@@ -17,7 +17,7 @@ import { agentFAQs } from "@/lib/faqs"
 
 const SITE = "https://www.alalihomes.com"
 const url = `${SITE}/agents`
-const title = "Agent Referrals | Guaranteed Rent | Alali Homes"
+const title = "Letting Agent Referral Fees | Guaranteed Rent | Alali Homes"
 const description =
   "Letting and estate agents: refer a landlord who wants guaranteed rent and earn a referral fee for every property we take on, agreed in writing."
 

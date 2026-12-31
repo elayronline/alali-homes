@@ -8,7 +8,7 @@ import { AREAS, REGIONS, getChildren, type Area } from "@/lib/areas"
 
 const SITE = "https://www.alalihomes.com"
 const url = `${SITE}/areas`
-const title = "Areas We Cover | Guaranteed Rent | Alali Homes"
+const title = "Guaranteed Rent Areas in England and Wales | Alali Homes"
 const description =
   "Find your region, county or town. Alali Homes offers landlords guaranteed rent and helps organisations find homes across England and in Wales."
 

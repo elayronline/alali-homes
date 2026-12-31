@@ -16,10 +16,10 @@ import type { AreaFAQ } from "@/lib/areas"
 
 export const NEED_HOMES = {
   slug: "need-homes",
-  title: "Homes for Your People | Company Lets | Alali Homes",
+  title: "Company Lets & Contractor Accommodation | Alali Homes",
   description:
-    "Need homes for staff, contractors, families or residents? Tell us where, when and how long for, and we will look for homes to suit.",
-  eyebrow: "Homes for Organisations",
+    "Whole homes for contractors, staff teams, councils, housing associations and charities. Tell us where, when and how long for, and we will look for a match.",
+  eyebrow: "Company Lets for Organisations",
   strap: "Contact us to see if we have a property available in your area. Tell us where, when and how long for, and we will look for homes to suit.",
   cta: "Tell us what you need",
   terms: ["Term and rent agreed with you", "Whole properties, from studios to blocks"],
@@ -104,16 +104,24 @@ export const NEED_HOMES_FAQS: AreaFAQ[] = [
     a: "The rent depends on the home, the area and how long you need it for. Give us your budget in the form, and we will go through the rent and the terms with you before anything is signed.",
   },
   {
-    q: "Can a company lease a home for its staff or contractors?",
-    a: "Yes. Your organisation agrees the lease term and rent with Alali Homes Ltd, and your staff or contractors live in the home. Tell us the area, the dates and the number of people, and we will look for homes to suit.",
+    q: "What is a company let?",
+    a: "A company let is a lease where the tenant is an organisation instead of an individual. Your organisation signs the lease with Alali Homes Ltd, and your staff, contractors or residents live in the home.",
   },
   {
-    q: "Can councils, housing associations and charities enquire?",
+    q: "Do you provide contractor and staff accommodation?",
+    a: "Yes, as whole properties and not single rooms. Your organisation agrees the lease term and rent with Alali Homes Ltd, and your staff or contractors live in the home. Tell us the area, the dates and the number of people, and we will look for homes to suit.",
+  },
+  {
+    q: "Can councils, housing associations and charities lease homes from you?",
     a: "Yes. Councils can ask us about homes for individuals and families, and housing associations and charities can ask us about homes for their residents.",
   },
   {
     q: "What types of homes can we ask for?",
     a: "Studios and 1 bed flats, 2 and 3 bed homes, homes with 4 beds or more, licensed HMOs, whole blocks of flats, and converted buildings such as former care homes, hotels and offices. We lease each property as a whole, so we do not offer single rooms.",
+  },
+  {
+    q: "Are the homes furnished?",
+    a: "It depends on the home. Tell us in the form if you need it furnished, and we will agree what is included with you before anything is signed.",
   },
   {
     q: "Can we take a whole licensed HMO?",
