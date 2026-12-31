@@ -1,9 +1,11 @@
 /**
- * Homepage FAQs. The FAQ component renders these and the homepage FAQPage schema is built
- * from the same list, so the two can never drift apart.
+ * Landlord FAQs (homepage) and agent FAQs (/agents). Each page renders its list and builds its
+ * FAQPage schema from it, so the two can never drift apart. Property types, HMOs, corporate
+ * lets and areas are answered on their own pages, so do not repeat them here.
  *
  * Copy rules: never describe who lives in the properties, never promise a turnaround time,
- * and never claim a scheme, accreditation or insurance we have not confirmed.
+ * never claim a scheme, accreditation or insurance we have not confirmed, and never
+ * suggest that professional indemnity insurance covers the rent.
  */
 
 export interface FAQItem {
@@ -15,7 +17,7 @@ export const landlordFAQs: FAQItem[] = [
   {
     question: "What is guaranteed rent?",
     answer:
-      "Guaranteed rent means you receive a fixed rent every month for the whole term, whether or not the property is occupied. With Alali Homes, our company signs a corporate lease on your property for 3 to 5 years, pays you the agreed rent every month, and manages the property throughout. Voids, arrears and day-to-day management become our responsibility, not yours.",
+      "Guaranteed rent means you receive a fixed rent every month for the agreed lease term, whether or not the property is occupied. Our company signs a corporate lease on your property, pays you the agreed rent and manages the property throughout, so your income is predictable and hands-off.",
   },
   {
     question: "How is the rent actually guaranteed?",
@@ -23,34 +25,19 @@ export const landlordFAQs: FAQItem[] = [
       "Alali Homes Ltd signs a legally binding corporate lease with you. The obligation to pay the agreed monthly rent sits with our company for the full term, regardless of occupancy. The rent, payment date, term and responsibilities are all set out in the lease before you sign.",
   },
   {
-    question: "What is a corporate let?",
+    question: "Who pays for maintenance, council tax and utilities?",
     answer:
-      "A corporate let, or company let, is a lease where the tenant is a company rather than an individual. Your tenant is Alali Homes Ltd, so you have one tenant, one rent payment each month and one point of contact for the whole lease.",
+      "We cover maintenance, council tax and utility bills, subject to the terms agreed with you. Exactly what we cover is written into the lease before you sign.",
   },
   {
-    question: "What types of property do you take on?",
+    question: "How long is the lease, and can I get my property back?",
     answer:
-      "Studios and 1-bed flats, 2 and 3 bed houses and flats, 4+ bed family homes, licensed HMOs of any size, whole blocks of flats, and converted buildings such as former care homes, hotels and offices. We assess every property individually and make a written rent offer where it is a good fit.",
+      "The lease term is agreed with you for each property. The term, break clause and notice periods are written into the lease, and we walk you through them before you commit.",
   },
   {
-    question: "Do you take on licensed HMOs?",
+    question: "Do I need permission from my mortgage lender, insurer or freeholder?",
     answer:
-      "Yes. Existing licensed HMOs are one of our main areas. We take the property on as it is licensed, manage it in line with the licence conditions and HMO management regulations, and agree in writing who holds which responsibilities before the lease starts.",
-  },
-  {
-    question: "How long is the lease?",
-    answer:
-      "Our corporate leases run for 3 to 5 years. The term, the rent and any break clause are agreed with you and written into the lease before you commit.",
-  },
-  {
-    question: "What happens if the property is empty?",
-    answer:
-      "You are still paid. The rent is guaranteed for the full term of the lease, so the risk of an empty month sits with us, not you.",
-  },
-  {
-    question: "What does the property management include?",
-    answer:
-      "Full property management for the length of the lease: day-to-day maintenance and repairs coordination, regular inspections, compliance tracking, and dedicated support for the tenants living in the property. You deal with us, never with individual tenants.",
+      "You may do, so check before you sign. If you have a mortgage, ask your lender whether you need its consent to lease the property to a company. Tell your insurer, because your cover can depend on how the property is let. If you own a leasehold property, check whether your own lease needs the freeholder's consent to sublet. Our written offer sets out the proposed lease terms, so you can show them.",
   },
   {
     question: "Will my property be looked after?",
@@ -61,16 +48,6 @@ export const landlordFAQs: FAQItem[] = [
     question: "Who is responsible for compliance?",
     answer:
       "As the owner, you remain legally responsible for certain safety certificates, such as gas safety, the EICR and the EPC. We track renewals for you and arrange them where agreed. Any works needed before the lease starts, and who pays for them, are agreed in writing before you sign.",
-  },
-  {
-    question: "Where do you operate?",
-    answer:
-      "All 32 London boroughs; the South East (Berkshire, Buckinghamshire, East Sussex, Hampshire and the Isle of Wight, Kent, Oxfordshire, Surrey and West Sussex); the East of England (Essex, Hertfordshire and Bedfordshire); the whole of the South West; south, west, mid and north Wales; all of the Midlands; the North West (Merseyside, Cheshire, Lancashire and Cumbria); Yorkshire and the Humber; and the North East (Newcastle, Gateshead and South Tyneside). Each region has its own page on this site, and we confirm coverage for your postcode before anything else.",
-  },
-  {
-    question: "What if I want my property back?",
-    answer:
-      "Break clauses and notice periods are written into every lease. We walk you through the exit terms before you commit.",
   },
 ]
 

@@ -1,5 +1,5 @@
 import { Instagram } from "lucide-react"
-import { REGIONS, getChildrenWithTowns } from "@/lib/areas"
+import { REGIONS } from "@/lib/areas"
 
 const companyLinks = [
   { label: "About", href: "/#about" },
@@ -12,8 +12,8 @@ const serviceLinks = [
   { label: "Guaranteed Rent", href: "/#landlords" },
   { label: "HMO Guaranteed Rent", href: "/hmo-guaranteed-rent" },
   { label: "Corporate Lets", href: "/corporate-lets" },
-  { label: "Property Management", href: "/#value" },
   { label: "Need homes?", href: "/need-homes" },
+  { label: "Agent Referrals", href: "/agents" },
 ]
 
 const legalLinks = [
@@ -62,7 +62,7 @@ export function Footer() {
             </div>
             <p className="mt-5 max-w-xs font-body text-[0.88rem] font-light leading-relaxed text-white/70">
               Guaranteed rent and corporate lets for landlords. A fixed
-              rent every month on a 3–5 year lease, with full property management included.
+              rent every month for the agreed lease term, with full property management included.
             </p>
             <p className="mt-4 max-w-xs font-body text-[0.85rem] font-light leading-relaxed text-white/70">
               Growing your portfolio? Our sister company,{" "}
@@ -70,7 +70,7 @@ export function Footer() {
                 href="https://www.alalipropertypartners.com/hmo-sourcing"
                 target="_blank"
                 rel="noopener"
-                className="text-gold-light/90 underline-offset-4 transition-colors hover:text-gold-light hover:underline"
+                className="text-gold-light/90 underline underline-offset-4 transition-colors hover:text-gold-light"
               >
                 Alali Property Partners
               </a>
@@ -98,24 +98,20 @@ export function Footer() {
 
         <div className="mt-14">
           <h3 className={headingClass}>Areas We Cover</h3>
-          <div className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-5 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {REGIONS.map((r) => (
-              <div key={r.slug}>
-                <a href={`/guaranteed-rent/${r.slug}`} className="font-body text-[0.85rem] font-medium text-white/85 transition-colors duration-200 hover:text-gold-light">
+              <li key={r.slug}>
+                <a href={`/guaranteed-rent/${r.slug}`} className={linkClass}>
                   Guaranteed Rent {r.name.replace(/^the /, "")}
                 </a>
-                {getChildrenWithTowns(r.slug).length > 0 && (
-                  <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                    {getChildrenWithTowns(r.slug).map((c) => (
-                      <li key={c.slug}>
-                        <a href={`/guaranteed-rent/${c.slug}`} className={linkClass}>{c.name}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              </li>
             ))}
-          </div>
+            <li>
+              <a href="/areas" className="font-body text-[0.85rem] font-medium text-gold-light transition-colors duration-200 hover:text-white">
+                See all areas
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div className="mt-14 h-px bg-white/8" />

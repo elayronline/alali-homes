@@ -7,7 +7,7 @@ import { CTABanner } from "@/components/CTABanner"
 import { GoldDivider } from "@/components/GoldDivider"
 import { ScrollToTop } from "@/components/ScrollToTop"
 import { Skyline } from "@/components/Skyline"
-import { AREAS, AREA_SERVED } from "@/lib/areas"
+import { AREA_SERVED, REGIONS } from "@/lib/areas"
 import type { ServiceContent } from "@/lib/services"
 
 const SITE = "https://www.alalihomes.com"
@@ -94,6 +94,12 @@ export function ServicePage({ content: s }: { content: ServiceContent }) {
               <a href="#contact-form" className="btn btn-gold btn-arrow">Get a Guaranteed Rent Offer</a>
               <a href="#process" className="btn btn-outline-dark">How It Works</a>
             </div>
+            {s.needHomesNote && (
+              <p className="mt-7 font-body text-[0.92rem] text-grey-600">
+                {s.needHomesNote}{" "}
+                <Link href="/need-homes" className="font-medium text-gold-deep underline underline-offset-4 hover:text-gold-dark">Tell us what you need</Link>.
+              </p>
+            )}
           </div>
         </section>
 
@@ -148,19 +154,12 @@ export function ServicePage({ content: s }: { content: ServiceContent }) {
         </section>
 
         {/* Areas */}
-        <section className="bg-cream px-4 py-12 sm:px-6">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="eyebrow">Areas we cover</h2>
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-body text-[0.9rem]">
-              {AREAS.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/guaranteed-rent/${a.slug}`} className="text-charcoal hover:text-gold">
-                    Guaranteed rent {a.name.replace(/^the /, "")}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <section className="bg-cream px-4 py-12 text-center sm:px-6">
+          <h2 className="eyebrow eyebrow-center">Areas we cover</h2>
+          <p className="mx-auto mt-4 max-w-3xl font-body text-[0.95rem] leading-[1.8] text-grey-600">
+            {REGIONS.map((r) => r.name.replace(/^the /, "")).join(", ")}.{" "}
+            <Link href="/areas" className="font-medium text-gold-deep underline underline-offset-4 hover:text-gold-dark">See every county and town</Link>
+          </p>
         </section>
 
         <GoldDivider />

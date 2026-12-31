@@ -12,11 +12,12 @@ const painPoints = [
 ]
 
 const benefits = [
-  { title: "Guaranteed Rent", desc: "A fixed rent every month for the full term, occupied or not." },
-  { title: "3–5 Year Corporate Lease", desc: "Alali Homes Ltd is your tenant. One lease, one payment, one contact." },
+  { title: "Guaranteed Rent", desc: "A fixed, predictable rent every month for the agreed lease term, occupied or not." },
+  { title: "One Corporate Lease", desc: "Alali Homes Ltd is your tenant. One lease, one payment, one contact." },
   { title: "Zero Voids, Zero Arrears", desc: "The risk of an empty month or a missed payment sits with us." },
-  { title: "Full Property Management", desc: "Maintenance, repairs coordination, inspections and day-to-day running." },
-  { title: "Dedicated Tenant Support", desc: "Tenants come to us, not you, for anything they need." },
+  { title: "Full Property Management", desc: "Repairs, inspections, compliance tracking and day-to-day running." },
+  { title: "Bills Covered", desc: "We cover maintenance, council tax and utility bills, subject to the terms agreed." },
+  { title: "Dedicated Tenant Support", desc: "Tenants and occupants come to us, not you, for anything they need." },
   { title: "Professionally Maintained", desc: "Regular inspections and the property returned in the agreed condition." },
 ]
 
@@ -30,7 +31,7 @@ export function ForLandlords() {
           viewport={{ once: true }}
           className="max-w-3xl"
         >
-          <span className="eyebrow">For Landlords</span>
+          <span className="eyebrow">Landlord Peace of Mind</span>
           <h2 className="display mt-5 text-[1.9rem] sm:text-[2.4rem] md:text-[2.9rem]">
             Your Property. Our Lease.{" "}
             <strong className="gold-text">Your Rent, Every Month.</strong>

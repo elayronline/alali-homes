@@ -2,6 +2,10 @@
 
 import { motion } from "framer-motion"
 
+/**
+ * The ICO registration and insurance are held by Alali Property Partners Ltd, so each badge names
+ * that company. The ICO does not allow its logo to be used without consent.
+ */
 const badges = [
   {
     icon: (
@@ -16,21 +20,32 @@ const badges = [
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 018 0v4M12 15v2" />
+      </svg>
+    ),
+    title: "Registered with the ICO",
+    subtitle: "Alali Property Partners Ltd · ZC333043",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+    ),
+    title: "Professional Indemnity Insurance",
+    subtitle: "Alali Property Partners Ltd",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
         <path d="M14 3v5h5M9 13h6M9 17h4" />
       </svg>
     ),
     title: "Written Corporate Leases",
     subtitle: "Rent, term and notice agreed upfront",
-  },
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-      </svg>
-    ),
-    title: "3–5 Year Terms",
-    subtitle: "Long-term, fixed monthly rent",
   },
 ]
 
@@ -50,12 +65,12 @@ export function TrustCompliance() {
           </h2>
           <p className="mx-auto mt-6 max-w-2xl font-body text-[0.98rem] font-light leading-[1.85] text-grey-600">
             Alali Homes Ltd is a UK-registered corporate lettings company. We take properties on
-            3–5 year corporate leases, pay landlords a guaranteed rent every month, and provide full
-            property management and dedicated tenant support for the whole term.
+            corporate leases, pay landlords a guaranteed rent every month for the agreed term, and
+            provide full property management and dedicated support for tenants and occupants throughout.
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2">
           {badges.map((badge, i) => (
             <motion.div
               key={badge.title}

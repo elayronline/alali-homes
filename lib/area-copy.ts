@@ -35,7 +35,7 @@ export interface Area {
 
 
 export const WHAT_YOU_GET =
-  "A fixed rent paid every month on a 3 to 5 year corporate lease with Alali Homes Ltd, whether or not the property is occupied. Full property management is included for the whole term: maintenance and repairs coordination, regular inspections, compliance tracking and dedicated support for tenants, so the property is professionally maintained and you never deal with day-to-day issues."
+  "A fixed rent paid every month for the agreed lease term, whether or not the property is occupied, so your income is predictable. Full property management is included for the whole term: maintenance and repairs, regular inspections, compliance tracking and dedicated support for tenants and occupants. We also cover council tax and utility bills, subject to the terms agreed, so letting your property stays hands-off."
 
 /** Three cards covering the full range we lease: HMOs, homes of every size, blocks and conversions. */
 export function stock(hmoPlaces: string, housePlaces: string, blockPlaces: string) {
@@ -46,7 +46,7 @@ export function stock(hmoPlaces: string, housePlaces: string, blockPlaces: strin
     },
     {
       title: "Studios to 4+ bed homes",
-      text: `Studios, flats and houses in ${housePlaces}, from 1-bed flats to 4+ bed family homes, leased on a 3 to 5 year corporate let with full property management included.`,
+      text: `Studios, flats and houses in ${housePlaces}, from 1-bed flats to 4+ bed family homes, leased on a corporate let with full property management included.`,
     },
     {
       title: "Blocks and converted buildings",
@@ -58,7 +58,7 @@ export function stock(hmoPlaces: string, housePlaces: string, blockPlaces: strin
 export const SHARED_FAQS: AreaFAQ[] = [
   {
     q: "How does guaranteed rent work?",
-    a: "Alali Homes Ltd signs a corporate lease on your property for 3 to 5 years and pays you a fixed rent every month for the full term, whether or not the property is occupied. We provide full property management and dedicated tenant support throughout, and return the property in the condition agreed in the lease.",
+    a: "Alali Homes Ltd signs a corporate lease on your property and pays you a fixed rent every month for the agreed lease term, whether or not the property is occupied. We provide full property management throughout, cover maintenance, council tax and utility bills subject to the terms agreed, and return the property in the condition agreed in the lease.",
   },
   {
     q: "What types of property do you take on?",

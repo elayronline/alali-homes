@@ -14,7 +14,7 @@ const types = [
   {
     num: "02",
     title: "Studios to 4+ Bed Homes",
-    desc: "Studios, 1-bed flats, 2 and 3 bed houses and flats, and 4+ bed family homes, leased on a 3–5 year corporate let with full management.",
+    desc: "Studios, 1-bed flats, 2 and 3 bed houses and flats, and 4+ bed family homes, leased on a corporate let with full management.",
     href: "/corporate-lets",
     cta: "Corporate lets",
   },

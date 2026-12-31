@@ -16,6 +16,8 @@ export interface ServiceContent {
   h1: string
   h1Gold: string
   strap: string
+  /** Shown with a link to /need-homes, where organisations may arrive looking for a home. */
+  needHomesNote?: string
   intro: string[]
   points: { title: string; text: string }[]
   pointsHeading: string
@@ -26,15 +28,15 @@ export const HMO_SERVICE: ServiceContent = {
   slug: "hmo-guaranteed-rent",
   title: "HMO Guaranteed Rent for Landlords | Alali Homes",
   description:
-    "Guaranteed rent for licensed HMOs: a fixed monthly rent on a 3–5 year corporate lease, with full HMO management included. London, the South East, the Midlands, Yorkshire and the North East.",
+    "Guaranteed rent for licensed HMOs: a predictable, fixed monthly rent for the agreed lease term, with full HMO management included and nothing for you to run.",
   eyebrow: "HMO Guaranteed Rent",
   h1: "Guaranteed Rent for",
   h1Gold: "Licensed HMOs",
   strap:
-    "We lease existing licensed HMOs on 3–5 year corporate leases and pay you a fixed rent every month, whether every room is let or not.",
+    "We lease existing licensed HMOs and pay you a fixed rent every month for the agreed lease term, whether every room is let or not.",
   intro: [
     "An HMO can be the highest-earning property in a portfolio and the hardest to run. Every room is its own void risk, the licence conditions and the HMO management regulations have to be met all year round, and the day-to-day calls never stop.",
-    "Alali Homes takes all of that on. Our company signs a corporate lease on your licensed HMO for 3 to 5 years and pays you one fixed rent every month for the full term. We manage the property in line with its licence, keep it professionally maintained, and provide dedicated support to the tenants living in it.",
+    "Alali Homes takes all of that on. Our company signs a corporate lease on your licensed HMO and pays you one fixed rent every month for the agreed lease term. We manage the property in line with its licence, keep it professionally maintained, and provide dedicated support for tenants and occupants.",
   ],
   pointsHeading: "What HMO landlords get",
   points: [
@@ -48,15 +50,15 @@ export const HMO_SERVICE: ServiceContent = {
     },
     {
       title: "Full HMO management",
-      text: "Maintenance and repairs coordination, regular inspections, communal-area upkeep and dedicated support for tenants, all handled by us.",
+      text: "Repairs, regular inspections, communal-area upkeep and dedicated support for tenants and occupants. We cover maintenance, council tax and utility bills, subject to the terms agreed.",
     },
     {
       title: "One tenant: Alali Homes Ltd",
       text: "A single corporate lease with one company, one rent payment and one point of contact, instead of a tenancy for every room.",
     },
     {
-      title: "3–5 year security",
-      text: "A long-term lease with the rent, term, break clause and notice periods agreed in writing before you sign.",
+      title: "Predictable and hands-off",
+      text: "The rent, term, break clause, notice periods and what we cover are all agreed in writing before you sign, so you have peace of mind.",
     },
     {
       title: "Returned in agreed condition",
@@ -82,7 +84,7 @@ export const HMO_SERVICE: ServiceContent = {
     },
     {
       q: "How long is the lease on an HMO?",
-      a: "Our corporate leases run for 3 to 5 years. The term, the rent and any break clause are agreed with you and written into the lease before you commit.",
+      a: "The lease term is agreed with you for each property. The term, the rent and any break clause are written into the lease before you commit.",
     },
     {
       q: "Who pays for compliance on an HMO?",
@@ -95,15 +97,16 @@ export const CORPORATE_SERVICE: ServiceContent = {
   slug: "corporate-lets",
   title: "Corporate Lets for Landlords | Guaranteed Rent | Alali Homes",
   description:
-    "Corporate lets with guaranteed rent: Alali Homes Ltd leases your studio, flat, house, HMO or block for 3–5 years and pays a fixed rent every month.",
+    "Corporate lets with guaranteed rent: we lease your studio, flat, house, HMO or block and pay a predictable, fixed rent for the agreed lease term.",
   eyebrow: "Corporate Lets",
   h1: "Corporate Lets with",
   h1Gold: "Guaranteed Rent",
   strap:
-    "Let your studio, flat, family home, HMO, block of flats or converted building to Alali Homes Ltd on a 3–5 year corporate lease, with a fixed rent every month and full management included.",
+    "Let your studio, flat, family home, HMO, block of flats or converted building to Alali Homes Ltd, with a fixed rent every month for the agreed lease term and full management included.",
+  needHomesNote: "Looking for homes for your organisation instead?",
   intro: [
     "A corporate let, or company let, is a lease where your tenant is a company rather than an individual. With Alali Homes, that company is us: we sign the lease, we pay the rent, and we are responsible for the property for the full term.",
-    "You receive a fixed rent every month for 3 to 5 years, occupied or not. We provide full property management and dedicated support for the tenants, and keep your property professionally maintained from the first day of the lease to the last.",
+    "You receive a fixed rent every month for the agreed lease term, occupied or not. We provide full property management and dedicated support for tenants and occupants, and keep your property professionally maintained from the first day of the lease to the last.",
   ],
   pointsHeading: "Why landlords choose a corporate let",
   points: [
@@ -121,15 +124,15 @@ export const CORPORATE_SERVICE: ServiceContent = {
     },
     {
       title: "Full property management",
-      text: "Maintenance and repairs coordination, regular inspections and compliance tracking for the whole lease.",
+      text: "Repairs, regular inspections and compliance tracking for the whole lease. We cover maintenance, council tax and utility bills, subject to the terms agreed.",
     },
     {
       title: "Dedicated tenant support",
       text: "Tenants come to us for anything they need, so you never take a call about the property.",
     },
     {
-      title: "3–5 year terms",
-      text: "Long-term security with the rent, term, break clause and notice periods agreed in writing upfront.",
+      title: "Landlord peace of mind",
+      text: "The rent, term, break clause, notice periods and what we cover are all agreed in writing upfront, so your income is predictable and hands-off.",
     },
   ],
   faqs: [
@@ -143,7 +146,7 @@ export const CORPORATE_SERVICE: ServiceContent = {
     },
     {
       q: "How is a corporate let different from a standard tenancy?",
-      a: "In a standard tenancy you let to individuals, and you or your agent deal with voids, arrears, repairs and re-lets. In a corporate let with Alali Homes, our company is the tenant for 3 to 5 years, pays you a fixed rent every month and manages the property, so those risks and that work sit with us.",
+      a: "In a standard tenancy you let to individuals, and you or your agent deal with voids, arrears, repairs and re-lets. In a corporate let with Alali Homes, our company is the tenant, pays you a fixed rent every month for the agreed lease term and manages the property, so those risks and that work sit with us.",
     },
     {
       q: "Is the rent paid if the property is empty?",

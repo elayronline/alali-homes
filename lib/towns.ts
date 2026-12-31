@@ -22,7 +22,7 @@ import {
  */
 
 const OFFER = (where: string) =>
-  `Alali Homes leases properties in ${where} on 3 to 5 year corporate lets. You hand over the keys once, receive a fixed rent every month whether the property is occupied or not, and we provide full property management for the whole term.`
+  `Alali Homes leases properties in ${where} on corporate lets. You hand over the keys once, receive a fixed rent every month whether the property is occupied or not, and we provide full property management for the whole term.`
 
 function town(t: {
   slug: string
@@ -56,7 +56,7 @@ export const TOWNS: Area[] = [
     slug: "southampton",
     name: "Southampton",
     parent: "hampshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Southampton, Eastleigh and Totton.",
+    strap: "Guaranteed rent for landlords in Southampton, Eastleigh and Totton, paid every month of the agreed lease term.",
     local:
       "Southampton is a port city on Southampton Water, linked to London Waterloo by main line and to the rest of the South by the M3 and M27. It has a large stock of terraced houses, converted HMOs and flats, from the streets around the city centre out to Eastleigh, Chandler's Ford and Totton.",
     stockAt: ["Southampton", "Southampton, Eastleigh, Chandler's Ford and Totton", "Southampton city centre and the station areas"],
@@ -70,7 +70,7 @@ export const TOWNS: Area[] = [
     slug: "portsmouth",
     name: "Portsmouth",
     parent: "hampshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Portsmouth, Southsea, Fareham, Gosport and Havant.",
+    strap: "Guaranteed rent for landlords in Portsmouth, Southsea, Fareham, Gosport and Havant, paid every month of the agreed lease term.",
     local:
       "Portsmouth sits mostly on Portsea Island, with Southsea along its southern shore and Cosham on the mainland to the north. It is one of the most densely built cities in the country, with a large stock of terraced houses, HMOs and flats, and the towns around Portsmouth Harbour, from Gosport and Fareham to Havant and Waterlooville, share the same market.",
     stockAt: ["Portsmouth and Southsea", "Portsmouth, Southsea, Fareham, Gosport and Havant", "Portsmouth, Southsea and Cosham"],
@@ -84,7 +84,7 @@ export const TOWNS: Area[] = [
     slug: "basingstoke",
     name: "Basingstoke",
     parent: "hampshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Basingstoke, Andover and north Hampshire.",
+    strap: "Guaranteed rent for landlords in Basingstoke, Andover and north Hampshire, paid every month of the agreed lease term.",
     local:
       "Basingstoke sits on the M3 with direct trains to London Waterloo and Reading, and is the main business and rental town in north Hampshire. Its housing runs from town-centre flats to the estates and newer developments around the ring road, with Andover, Tadley and Hook nearby.",
     stockAt: ["Basingstoke", "Basingstoke, Andover, Tadley and Hook", "Basingstoke town centre and near the station"],
@@ -100,7 +100,7 @@ export const TOWNS: Area[] = [
     slug: "reading",
     name: "Reading",
     parent: "berkshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Reading, Woodley, Earley and Wokingham.",
+    strap: "Guaranteed rent for landlords in Reading, Woodley, Earley and Wokingham, paid every month of the agreed lease term.",
     local:
       "Reading is the largest town in Berkshire, on the M4 with fast Great Western and Elizabeth line services into London Paddington. It has a large rental market of Victorian terraces, converted HMOs and flats, running from the town centre out to Woodley, Earley, Tilehurst and Wokingham.",
     stockAt: ["Reading", "Reading, Woodley, Earley and Wokingham", "Reading town centre and near the station"],
@@ -114,7 +114,7 @@ export const TOWNS: Area[] = [
     slug: "slough",
     name: "Slough",
     parent: "berkshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Slough, Langley and the towns around Windsor.",
+    strap: "Guaranteed rent for landlords in Slough, Langley and the towns around Windsor, paid every month of the agreed lease term.",
     local:
       "Slough sits on the M4 next to Heathrow and Windsor, with the Elizabeth line running through Slough and Langley into central London. It has a large stock of terraced and semi-detached houses, HMOs and flats, and many landlords who own property here but live elsewhere.",
     stockAt: ["Slough", "Slough, Langley and Burnham", "Slough town centre, Langley and near the Elizabeth line"],
@@ -130,7 +130,7 @@ export const TOWNS: Area[] = [
     slug: "high-wycombe",
     name: "High Wycombe",
     parent: "buckinghamshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in High Wycombe, Marlow, Hazlemere and Beaconsfield.",
+    strap: "Guaranteed rent for landlords in High Wycombe, Marlow, Hazlemere and Beaconsfield, paid every month of the agreed lease term.",
     local:
       "High Wycombe is the largest town in south Buckinghamshire, on the M40 with Chiltern Railways trains into London Marylebone. Its houses and flats spread along the Wye valley, with Marlow, Beaconsfield and Hazlemere close by.",
     stockAt: ["High Wycombe", "High Wycombe, Hazlemere, Loudwater and Marlow", "High Wycombe town centre and near the station"],
@@ -144,7 +144,7 @@ export const TOWNS: Area[] = [
     slug: "milton-keynes",
     name: "Milton Keynes",
     parent: "buckinghamshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Milton Keynes, Bletchley, Wolverton and Newport Pagnell.",
+    strap: "Guaranteed rent for landlords in Milton Keynes, Bletchley, Wolverton and Newport Pagnell, paid every month of the agreed lease term.",
     local:
       "Milton Keynes sits on the M1 and the West Coast Main Line into London Euston. It has a wide mix of rental stock, from city-centre apartments to houses across its grid estates, plus the older towns of Bletchley, Wolverton, Stony Stratford and Newport Pagnell.",
     stockAt: ["Milton Keynes and Bletchley", "Milton Keynes, Bletchley, Wolverton and Newport Pagnell", "Central Milton Keynes and Bletchley"],
@@ -158,7 +158,7 @@ export const TOWNS: Area[] = [
     slug: "aylesbury",
     name: "Aylesbury",
     parent: "buckinghamshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Aylesbury and the Aylesbury Vale towns.",
+    strap: "Guaranteed rent for landlords in Aylesbury and the Aylesbury Vale towns, paid every month of the agreed lease term.",
     local:
       "Aylesbury is the county town of Buckinghamshire, with Chiltern Railways trains into London Marylebone. It has grown quickly, with newer estates around the town alongside the older terraces and flats near the centre, and Wendover, Haddenham and Winslow nearby.",
     stockAt: ["Aylesbury", "Aylesbury, Wendover and the Aylesbury Vale towns", "Aylesbury town centre and near the station"],
@@ -174,7 +174,7 @@ export const TOWNS: Area[] = [
     slug: "birmingham",
     name: "Birmingham",
     parent: "midlands",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Birmingham, Solihull, Sutton Coldfield and the Black Country.",
+    strap: "Guaranteed rent for landlords in Birmingham, Solihull, Sutton Coldfield and the Black Country, paid every month of the agreed lease term.",
     local:
       "Birmingham is the largest city outside London, with a rental market to match: Victorian terraces and converted HMOs in the inner suburbs, city-centre apartments, and family houses out towards Solihull and Sutton Coldfield. The Black Country towns of West Bromwich, Smethwick, Dudley and Walsall border it to the west and north.",
     stockAt: ["Birmingham and the Black Country", "Birmingham, Solihull, Sutton Coldfield, West Bromwich and Walsall", "Birmingham city centre and the suburbs on the rail lines in"],
@@ -188,7 +188,7 @@ export const TOWNS: Area[] = [
     slug: "coventry",
     name: "Coventry",
     parent: "midlands",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Coventry, Nuneaton, Rugby and Warwickshire.",
+    strap: "Guaranteed rent for landlords in Coventry, Nuneaton, Rugby and Warwickshire, paid every month of the agreed lease term.",
     local:
       "Coventry sits between Birmingham and the M1, with fast trains to London Euston and Birmingham. It has a large stock of terraced houses, HMOs and city-centre flats, and the Warwickshire towns of Nuneaton, Bedworth, Rugby, Kenilworth and Leamington Spa are close by.",
     stockAt: ["Coventry", "Coventry, Nuneaton, Bedworth and Rugby", "Coventry city centre and near the station"],
@@ -202,7 +202,7 @@ export const TOWNS: Area[] = [
     slug: "leicester",
     name: "Leicester",
     parent: "midlands",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Leicester, Loughborough and Leicestershire.",
+    strap: "Guaranteed rent for landlords in Leicester, Loughborough and Leicestershire, paid every month of the agreed lease term.",
     local:
       "Leicester is the largest city in the East Midlands, on the M1 and the Midland Main Line into London St Pancras. Its rental stock runs from Victorian terraces and HMOs close to the centre to family houses in Oadby, Wigston and Birstall, with Loughborough and Hinckley further out.",
     stockAt: ["Leicester and Loughborough", "Leicester, Oadby, Wigston, Birstall and Hinckley", "Leicester city centre and Loughborough"],
@@ -216,7 +216,7 @@ export const TOWNS: Area[] = [
     slug: "nottingham",
     name: "Nottingham",
     parent: "midlands",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Nottingham, Beeston, West Bridgford and Nottinghamshire.",
+    strap: "Guaranteed rent for landlords in Nottingham, Beeston, West Bridgford and Nottinghamshire, paid every month of the agreed lease term.",
     local:
       "Nottingham has a large rental market of terraced houses, converted HMOs and city-centre flats, with the tram running out to Beeston, Hucknall and Clifton. The towns around the city, from West Bridgford and Arnold to Long Eaton and Mansfield, have their own strong rental stock.",
     stockAt: ["Nottingham and Beeston", "Nottingham, Beeston, West Bridgford, Arnold and Carlton", "Nottingham city centre and along the tram lines"],
@@ -232,21 +232,21 @@ export const TOWNS: Area[] = [
     slug: "leeds",
     name: "Leeds",
     parent: "yorkshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Leeds, Horsforth, Morley and Pudsey.",
+    strap: "Guaranteed rent for landlords in Leeds, Horsforth, Morley and Pudsey, paid every month of the agreed lease term.",
     local:
       "Leeds is the largest city in Yorkshire, with a big rental market of back-to-backs, through terraces, converted HMOs and city-centre apartments. The Leeds district also takes in towns such as Horsforth, Morley, Pudsey, Garforth, Rothwell, Otley and Wetherby.",
     stockAt: ["Leeds", "Leeds, Horsforth, Morley, Pudsey and Garforth", "Leeds city centre and the suburbs on the rail lines in"],
     places: ["Garforth", "Horsforth", "Morley", "Otley", "Pudsey", "Rothwell", "Wetherby"],
     faq: {
       q: "Do you take on back-to-back and terraced houses in Leeds?",
-      a: "Yes, where the property fits. Two to four bedroom houses are one of the property types we lease. We assess each one individually and make a written rent offer if it is a good fit.",
+      a: "Yes, where the property fits. We lease everything from studios to 4+ bed homes, including back-to-backs and terraces. We assess each one individually and make a written rent offer if it is a good fit.",
     },
   }),
   town({
     slug: "sheffield",
     name: "Sheffield",
     parent: "yorkshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Sheffield, Rotherham and Barnsley.",
+    strap: "Guaranteed rent for landlords in Sheffield, Rotherham and Barnsley, paid every month of the agreed lease term.",
     local:
       "Sheffield is South Yorkshire's largest city, with a rental market of stone and brick terraces, converted HMOs and city-centre flats, and fast trains to London St Pancras and Leeds. Rotherham and Barnsley sit just to the north-east and north.",
     stockAt: ["Sheffield", "Sheffield, Rotherham and Barnsley", "Sheffield city centre and Kelham Island"],
@@ -260,7 +260,7 @@ export const TOWNS: Area[] = [
     slug: "bradford",
     name: "Bradford",
     parent: "yorkshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Bradford, Shipley, Keighley and Bingley.",
+    strap: "Guaranteed rent for landlords in Bradford, Shipley, Keighley and Bingley, paid every month of the agreed lease term.",
     local:
       "Bradford has a large stock of stone-built terraced houses, larger Victorian properties suited to HMOs, and city-centre flats. The Bradford district also covers Shipley, Bingley, Keighley and Ilkley in the Aire and Wharfe valleys.",
     stockAt: ["Bradford", "Bradford, Shipley, Bingley and Keighley", "Bradford city centre and Shipley"],
@@ -274,7 +274,7 @@ export const TOWNS: Area[] = [
     slug: "hull",
     name: "Hull",
     parent: "yorkshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Hull, Hessle, Cottingham and the East Riding.",
+    strap: "Guaranteed rent for landlords in Hull, Hessle, Cottingham and the East Riding, paid every month of the agreed lease term.",
     local:
       "Hull sits on the Humber estuary, with a rental market made up largely of terraced houses, converted HMOs and flats. The East Riding towns of Hessle, Cottingham, Anlaby, Willerby and Beverley border the city.",
     stockAt: ["Hull", "Hull, Hessle, Cottingham and Beverley", "Hull city centre and the marina area"],
@@ -290,7 +290,7 @@ export const TOWNS: Area[] = [
     slug: "liverpool",
     name: "Liverpool",
     parent: "north-west",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Liverpool, Knowsley, St Helens and the Wirral.",
+    strap: "Guaranteed rent for landlords in Liverpool, Knowsley, St Helens and the Wirral, paid every month of the agreed lease term.",
     local:
       "Liverpool has a large rental market of terraced houses, HMOs and flats, from the streets around the city centre to the suburbs on the Merseyrail lines. Across the Mersey are Birkenhead and Wallasey on the Wirral, and to the east Knowsley and St Helens.",
     stockAt: ["Liverpool", "Liverpool, Knowsley, St Helens and the Wirral", "Liverpool city centre, Birkenhead and Wallasey"],
@@ -306,7 +306,7 @@ export const TOWNS: Area[] = [
     slug: "newcastle",
     name: "Newcastle upon Tyne",
     parent: "north-east",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Newcastle, Gateshead and South Tyneside.",
+    strap: "Guaranteed rent for landlords in Newcastle, Gateshead and South Tyneside, paid every month of the agreed lease term.",
     local:
       "Newcastle upon Tyne has a large rental market of Tyneside flats, terraced houses, converted HMOs and city-centre apartments, with the Metro linking the city to Gateshead and South Shields. Gateshead sits directly across the Tyne, with South Tyneside to the east.",
     stockAt: ["Newcastle and Gateshead", "Newcastle, Gosforth, Gateshead and South Shields", "Newcastle city centre and along the Metro"],
@@ -322,7 +322,7 @@ export const TOWNS: Area[] = [
     slug: "luton",
     name: "Luton",
     parent: "bedfordshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Luton, Dunstable and Houghton Regis.",
+    strap: "Guaranteed rent for landlords in Luton, Dunstable and Houghton Regis, paid every month of the agreed lease term.",
     local:
       "Luton sits on the M1 with Thameslink trains into central London and its own airport. It has a large rental market of terraced houses, HMOs and flats, with Dunstable and Houghton Regis immediately to the west.",
     stockAt: ["Luton", "Luton, Dunstable and Houghton Regis", "Luton town centre and near the stations"],
@@ -336,7 +336,7 @@ export const TOWNS: Area[] = [
     slug: "southend-on-sea",
     name: "Southend-on-Sea",
     parent: "essex",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Southend-on-Sea, Leigh-on-Sea, Rayleigh and Canvey Island.",
+    strap: "Guaranteed rent for landlords in Southend-on-Sea, Leigh-on-Sea, Rayleigh and Canvey Island, paid every month of the agreed lease term.",
     local:
       "Southend-on-Sea is the largest town in south Essex, with c2c and Greater Anglia trains into the City. Its rental stock runs from seafront flats and converted Victorian houses to family homes in Leigh-on-Sea, Westcliff and Shoeburyness, with Rayleigh, Rochford and Canvey Island close by.",
     stockAt: ["Southend-on-Sea and Westcliff", "Southend-on-Sea, Leigh-on-Sea, Rayleigh and Canvey Island", "Southend-on-Sea town centre and the seafront"],
@@ -350,7 +350,7 @@ export const TOWNS: Area[] = [
     slug: "chelmsford",
     name: "Chelmsford",
     parent: "essex",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Chelmsford, Maldon, Witham and Braintree.",
+    strap: "Guaranteed rent for landlords in Chelmsford, Maldon, Witham and Braintree, paid every month of the agreed lease term.",
     local:
       "Chelmsford is the county town of Essex, on the Great Eastern main line into London Liverpool Street and the A12. It has a strong rental market of flats and family houses, with Maldon, Witham, Braintree and Billericay nearby.",
     stockAt: ["Chelmsford", "Chelmsford, Witham, Braintree and Billericay", "Chelmsford city centre and near the station"],
@@ -364,7 +364,7 @@ export const TOWNS: Area[] = [
     slug: "colchester",
     name: "Colchester",
     parent: "essex",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Colchester, Clacton-on-Sea and the Tendring coast.",
+    strap: "Guaranteed rent for landlords in Colchester, Clacton-on-Sea and the Tendring coast, paid every month of the agreed lease term.",
     local:
       "Colchester is the largest town in north Essex, on the Great Eastern main line into London Liverpool Street. Its rental stock ranges from town-centre flats to family houses, with the Tendring coast towns of Clacton-on-Sea, Frinton and Harwich to the east.",
     stockAt: ["Colchester and Clacton-on-Sea", "Colchester, Clacton-on-Sea, Harwich and Tiptree", "Colchester town centre and near the stations"],
@@ -378,7 +378,7 @@ export const TOWNS: Area[] = [
     slug: "watford",
     name: "Watford",
     parent: "hertfordshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Watford, Bushey, Rickmansworth and Hemel Hempstead.",
+    strap: "Guaranteed rent for landlords in Watford, Bushey, Rickmansworth and Hemel Hempstead, paid every month of the agreed lease term.",
     local:
       "Watford sits just outside the M25 with fast trains into London Euston and the Overground. It has a busy rental market of flats and houses, with Bushey, Rickmansworth, Croxley Green and Abbots Langley around it and Hemel Hempstead a few miles north.",
     stockAt: ["Watford", "Watford, Bushey, Rickmansworth and Hemel Hempstead", "Watford town centre and near Watford Junction"],
@@ -394,7 +394,7 @@ export const TOWNS: Area[] = [
     slug: "bristol",
     name: "Bristol",
     parent: "south-west",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Bristol and South Gloucestershire.",
+    strap: "Guaranteed rent for landlords in Bristol and South Gloucestershire, paid every month of the agreed lease term.",
     local:
       "Bristol is the largest city in the South West, where the M4 meets the M5, with fast trains to London Paddington. It has a large rental market of Victorian terraces, converted HMOs and flats, and the South Gloucestershire towns of Filton, Kingswood, Yate and Bradley Stoke border it to the north and east.",
     stockAt: ["Bristol", "Bristol, Kingswood, Filton and Yate", "Bristol city centre and the harbourside"],
@@ -408,7 +408,7 @@ export const TOWNS: Area[] = [
     slug: "bath",
     name: "Bath",
     parent: "somerset",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Bath, Keynsham and North East Somerset.",
+    strap: "Guaranteed rent for landlords in Bath, Keynsham and North East Somerset, paid every month of the agreed lease term.",
     local:
       "Bath is a World Heritage city with a tight housing market, a large stock of Georgian and Victorian flats and houses, and a big HMO market. Bath and North East Somerset also takes in Keynsham, Midsomer Norton and Radstock.",
     stockAt: ["Bath", "Bath, Keynsham and Midsomer Norton", "Bath city centre"],
@@ -422,7 +422,7 @@ export const TOWNS: Area[] = [
     slug: "swindon",
     name: "Swindon",
     parent: "wiltshire",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Swindon, Chippenham and Royal Wootton Bassett.",
+    strap: "Guaranteed rent for landlords in Swindon, Chippenham and Royal Wootton Bassett, paid every month of the agreed lease term.",
     local:
       "Swindon sits on the M4 and the Great Western main line between London and Bristol. It has a large rental market of terraced houses, newer estates and town-centre flats, with Chippenham, Royal Wootton Bassett and Highworth nearby.",
     stockAt: ["Swindon", "Swindon, Royal Wootton Bassett and Chippenham", "Swindon town centre and near the station"],
@@ -436,7 +436,7 @@ export const TOWNS: Area[] = [
     slug: "bournemouth",
     name: "Bournemouth",
     parent: "dorset",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Bournemouth, Poole and Christchurch.",
+    strap: "Guaranteed rent for landlords in Bournemouth, Poole and Christchurch, paid every month of the agreed lease term.",
     local:
       "Bournemouth, Christchurch and Poole form one continuous conurbation on the Dorset coast. The rental stock runs from seafront flats and converted hotels to family houses and HMOs, with Ferndown and Wimborne just inland.",
     stockAt: ["Bournemouth and Poole", "Bournemouth, Poole, Christchurch and Ferndown", "Bournemouth town centre and the seafront"],
@@ -450,7 +450,7 @@ export const TOWNS: Area[] = [
     slug: "plymouth",
     name: "Plymouth",
     parent: "devon",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Plymouth, Plympton, Plymstock and Saltash.",
+    strap: "Guaranteed rent for landlords in Plymouth, Plympton, Plymstock and Saltash, paid every month of the agreed lease term.",
     local:
       "Plymouth sits on Plymouth Sound at the Devon and Cornwall border, with the naval base at Devonport. It has a large rental market of terraced houses, HMOs and flats, with Plympton and Plymstock on its edge and Saltash just across the Tamar.",
     stockAt: ["Plymouth", "Plymouth, Plympton, Plymstock and Saltash", "Plymouth city centre and the Barbican"],
@@ -464,7 +464,7 @@ export const TOWNS: Area[] = [
     slug: "exeter",
     name: "Exeter",
     parent: "devon",
-    strap: "Guaranteed rent on 3–5 year corporate leases for landlords in Exeter, Exmouth, Cranbrook and East Devon.",
+    strap: "Guaranteed rent for landlords in Exeter, Exmouth, Cranbrook and East Devon, paid every month of the agreed lease term.",
     local:
       "Exeter is Devon's county city, on the M5 with direct trains to London Paddington and Waterloo. It has a tight rental market of flats, terraces and HMOs, with Exmouth, Cranbrook, Crediton and Newton Abbot nearby.",
     stockAt: ["Exeter", "Exeter, Exmouth, Cranbrook and Crediton", "Exeter city centre and near the stations"],

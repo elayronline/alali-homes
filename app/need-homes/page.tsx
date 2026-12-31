@@ -119,6 +119,14 @@ export default function NeedHomes() {
             <div className="mt-10">
               <a href="#contact-form" className="btn btn-gold btn-arrow">{page.cta}</a>
             </div>
+            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 font-body text-[0.85rem] text-grey-600">
+              {page.terms.map((t) => (
+                <li key={t} className="flex items-center gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

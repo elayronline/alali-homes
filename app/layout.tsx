@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.alalihomes.com"),
   title: "Guaranteed Rent for Landlords | Corporate Lets | Alali Homes",
   description:
-    "Guaranteed rent on 3–5 year corporate leases in London, the South East, the Midlands, Yorkshire, the North East and the North West. Zero voids.",
+    "Guaranteed rent for landlords: a predictable, fixed monthly rent for the agreed lease term, with your property fully managed and maintained. Zero voids.",
   keywords: [
     "guaranteed rent",
     "guaranteed rent London",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Guaranteed Rent for Landlords | Corporate Lets | Alali Homes",
     description:
-      "A fixed rent every month on a 3–5 year corporate lease, with full property management and dedicated tenant support included.",
+      "A predictable, fixed rent every month for the agreed lease term, with full property management and maintenance included.",
     url: "https://www.alalihomes.com",
     siteName: "Alali Homes",
     type: "website",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Guaranteed Rent for Landlords | Corporate Lets | Alali Homes",
     description:
-      "Guaranteed rent on 3–5 year corporate leases for studios to 4+ bed homes, HMOs, blocks and conversions. Zero voids.",
+      "Guaranteed rent for studios to 4+ bed homes, HMOs, blocks and conversions, fully managed for the agreed lease term. Zero voids.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -106,7 +106,7 @@ const orgSchema = {
   },
   foundingDate: "2026-03-16",
   description:
-    "Guaranteed rent and corporate lettings company for landlords in London, the South East, the East of England, the South West, Wales, the Midlands, the North West, Yorkshire and the Humber, and the North East. We lease studios, 1 to 4+ bedroom houses and flats, HMOs of any size, blocks of flats and converted buildings on 3-5 year corporate leases, pay a fixed rent every month, and provide full property management and dedicated tenant support.",
+    "Guaranteed rent and corporate lettings company for landlords in London, the South East, the East of England, the South West, Wales, the Midlands, the North West, Yorkshire and the Humber, and the North East. We lease studios, 1 to 4+ bedroom houses and flats, HMOs of any size, blocks of flats and converted buildings on corporate leases, pay a fixed rent every month for the agreed lease term, and provide full property management and dedicated tenant support.",
   url: "https://www.alalihomes.com",
   email: "info@alalihomes.com",
   telephone: "+442045158438",
@@ -163,7 +163,7 @@ const websiteSchema = {
   name: "Alali Homes",
   url: "https://www.alalihomes.com",
   description:
-    "Guaranteed rent and corporate lets for landlords in London, the South East, the Midlands, Yorkshire and the Humber, the North East and the North West, on 3-5 year leases with full property management.",
+    "Guaranteed rent and corporate lets for landlords in London, the South East, the Midlands, Yorkshire and the Humber, the North East and the North West, with a fixed rent for the agreed lease term and full property management.",
   inLanguage: "en-GB",
   publisher: { "@id": "https://www.alalihomes.com/#organization" },
 }

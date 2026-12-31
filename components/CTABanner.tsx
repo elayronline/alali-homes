@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { Phone, Mail } from "lucide-react"
 
@@ -16,7 +17,18 @@ const propertyOptions = [
   "Other",
 ]
 
-const reassurance = ["No obligation, no hard sell", "A written guaranteed rent offer", "Your details are never shared"]
+const COPY = {
+  landlord: {
+    intro: "Tell us about your property and we'll be in touch.",
+    reassurance: ["No obligation, no hard sell", "A written guaranteed rent offer", "Your details are only used to deal with your enquiry"],
+    submit: "Get a Guaranteed Rent Offer",
+  },
+  agent: {
+    intro: "Tell us about the property you would like to refer and we'll be in touch.",
+    reassurance: ["Referral terms agreed in writing", "A written rent offer for your landlord", "Your details are only used to deal with your enquiry"],
+    submit: "Refer a Property",
+  },
+}
 
 const emptyForm = { name: "", email: "", phone: "", role: "", propertyType: "", address: "", vacant: "", vacantFrom: "", message: "" }
 
@@ -25,7 +37,8 @@ const todayISO = () => new Date().toISOString().slice(0, 10)
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
 
-export function CTABanner() {
+export function CTABanner({ audience = "landlord" }: { audience?: keyof typeof COPY }) {
+  const copy = COPY[audience]
   const [formData, setFormData] = useState(emptyForm)
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -82,11 +95,17 @@ export function CTABanner() {
               Let&apos;s start a <strong className="gold-text">conversation</strong>
             </h2>
             <p className="mt-5 font-body text-[0.95rem] font-light leading-[1.8] text-grey-600">
-              Tell us about your property and we&apos;ll be in touch.
+              {copy.intro}
             </p>
+            {audience === "landlord" && (
+              <p className="mt-3 font-body text-[0.88rem] text-grey-600">
+                Letting or estate agent?{" "}
+                <Link href="/agents" className="font-medium text-gold-deep underline underline-offset-4 hover:text-gold-dark">See how referrals work</Link>.
+              </p>
+            )}
 
             <ul className="mt-8 space-y-3">
-              {reassurance.map((r) => (
+              {copy.reassurance.map((r) => (
                 <li key={r} className="flex items-center gap-3 font-body text-[0.88rem] text-charcoal">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold-pale text-gold-deep">
                     <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -209,13 +228,14 @@ export function CTABanner() {
                     Sending...
                   </span>
                 ) : (
-                  "Get My Guaranteed Rent Offer"
+                  copy.submit
                 )}
               </button>
               <p className="text-center font-body text-[0.75rem] text-grey-500">
                 Every rent offer is made in writing after we assess the property, and only the signed lease is binding.
                 <br />
-                Your details are safe. We never share your information with third parties.
+                We only use your details to deal with your enquiry. Read our{" "}
+                <Link href="/privacy" className="underline underline-offset-2 hover:text-gold-dark">privacy policy</Link>.
               </p>
             </form>
           )}

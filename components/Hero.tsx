@@ -1,10 +1,8 @@
 "use client"
 
-import { scrollToSection } from "@/lib/smoothScroll"
+import { ContactChoices } from "@/components/ContactChoices"
 import { AREAS } from "@/lib/areas"
 import { Skyline } from "@/components/Skyline"
-
-const trust = ["Fixed rent every month", "3–5 year corporate leases", "Full property management included"]
 
 /** CSS entrance: class + stagger delay via a custom property. */
 const rise = (delay = 0) => ({ style: { "--rise-delay": `${delay}s` } as React.CSSProperties })
@@ -19,9 +17,9 @@ export function Hero() {
       <Skyline />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-36 pb-20 sm:px-6 lg:pt-44 lg:pb-28">
-        <div className="max-w-4xl">
+        <div className="flex max-w-4xl flex-col items-start">
           <span className="eyebrow">
-            Guaranteed Rent &amp; Corporate Lets
+            Guaranteed Rent for Landlords
           </span>
 
           <h1 className="display mt-8 text-[2.35rem] sm:text-[3.4rem] md:text-[4.3rem]">
@@ -32,29 +30,16 @@ export function Hero() {
             <strong className="gold-text">No Management Hassle.</strong>
           </h1>
 
-          <p {...rise(0.2)} className="rise mt-7 max-w-xl font-body text-[1.02rem] font-light leading-[1.85] text-grey-600">
-            We lease everything from studios and 1-bed flats to 4+ bed family homes, HMOs of any size, whole blocks of flats and converted buildings on 3–5 year corporate leases.
-            You receive a fixed rent every month, occupied or not, while we provide full property management and dedicated support for
-            tenants, and keep your property professionally maintained for the whole term.
+          <p {...rise(0.2)} className="rise mt-7 max-w-xl max-sm:order-1 font-body text-[1.02rem] font-light leading-[1.85] text-grey-600">
+            We lease everything from studios and 1-bed flats to 4+ bed homes, HMOs of any size, whole blocks of flats and converted buildings.
+            You receive a fixed rent for the agreed term and we provide full property management and dedicated support for tenants and
+            occupants, and keep your property professionally maintained for the whole term.
           </p>
 
-          <div {...rise(0.3)} className="rise mt-10 flex flex-wrap gap-4">
-            <button onClick={() => scrollToSection("contact-form")} className="btn btn-gold btn-arrow">
-              Get a Guaranteed Rent Offer
-            </button>
-            <button onClick={() => scrollToSection("process")} className="btn btn-outline-dark">
-              How It Works
-            </button>
+          {/* On a phone the two choices come straight after the headline, above the paragraph */}
+          <div {...rise(0.3)} className="rise mt-8 w-full max-w-2xl sm:mt-10">
+            <ContactChoices />
           </div>
-
-          <ul {...rise(0.45)} className="rise mt-10 flex flex-wrap gap-x-7 gap-y-3 font-body text-[0.78rem] tracking-wide text-grey-500">
-            {trust.map((t) => (
-              <li key={t} className="flex items-center gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                {t}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
