@@ -149,6 +149,7 @@ const orgSchema = {
     "Guaranteed Rent",
     "Corporate Lets",
     "Company Lets",
+    "Corporate Housing",
     "Contractor Accommodation",
     "Staff Accommodation",
     "HMO Management",

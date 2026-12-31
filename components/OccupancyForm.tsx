@@ -112,6 +112,7 @@ export function OccupancyForm() {
           "What is your budget?": formData.budget || "Not provided",
           "Does your budget include bills?": formData.bills || "Not provided",
           "Anything else we should know?": formData.notes || "No additional details",
+          "Sent from page": window.location.pathname,
         }),
       })
       if (res.ok) {

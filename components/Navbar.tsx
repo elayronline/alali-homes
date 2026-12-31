@@ -9,7 +9,8 @@ import { scrollToSection } from "@/lib/smoothScroll"
 
 const NEED_HOMES = "/need-homes"
 /** Pages with their own form and FAQ under the same ids, so homepage section links must leave them. */
-const OWN_SECTIONS = [NEED_HOMES, "/agents"]
+const OCCUPIER_PATHS = [NEED_HOMES, "/corporate-housing", "/housing-for-councils-and-charities"]
+const OWN_SECTIONS = [...OCCUPIER_PATHS, "/agents"]
 
 /** Everything a landlord might look for, grouped so the top level stays short. */
 const landlordLinks = [
@@ -63,7 +64,7 @@ function MenuLink({
       className={className}
       onClick={(e) => {
         onNavigate()
-        const here = page === NEED_HOMES ? pathname === NEED_HOMES : !OWN_SECTIONS.includes(pathname)
+        const here = page === NEED_HOMES ? OCCUPIER_PATHS.includes(pathname) : !OWN_SECTIONS.includes(pathname)
         if (here && document.getElementById(id)) {
           e.preventDefault()
           scrollToSection(id)
@@ -148,6 +149,7 @@ export function Navbar() {
 
   const isActive = (href: string) => {
     if (href === "/areas") return pathname === "/areas" || pathname.startsWith("/guaranteed-rent/") || (onHome && activeSection === "areas")
+    if (href === NEED_HOMES) return OCCUPIER_PATHS.includes(pathname)
     if (!href.includes("#")) return pathname === href
     return onHome && activeSection === href.split("#")[1]
   }

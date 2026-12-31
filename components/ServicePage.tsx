@@ -97,7 +97,7 @@ export function ServicePage({ content: s }: { content: ServiceContent }) {
             {s.needHomesNote && (
               <p className="mt-7 font-body text-[0.92rem] text-grey-600">
                 {s.needHomesNote}{" "}
-                <Link href="/need-homes" className="font-medium text-gold-deep underline underline-offset-4 hover:text-gold-dark">Tell us what you need</Link>.
+                <Link href="/corporate-housing" className="font-medium text-gold-deep underline underline-offset-4 hover:text-gold-dark">Tell us what you need</Link>.
               </p>
             )}
           </div>
