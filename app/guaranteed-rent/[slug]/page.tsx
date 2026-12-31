@@ -226,6 +226,22 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
+        {/* Organisations search for "corporate housing in <town>" and Google shows them this page, so
+            point them to theirs. Never say here who lives in the homes: this is a landlord page. */}
+        <section className="bg-white px-4 pb-16 sm:px-6 sm:pb-20">
+          <div className="mx-auto max-w-3xl rounded-xl border border-gold/25 bg-gold-pale/30 p-7 sm:p-8">
+            <h2 className="font-display text-xl font-semibold text-charcoal">Need corporate housing in {area.name}?</h2>
+            <p className="mt-3 font-body text-[0.95rem] leading-[1.8] text-grey-600">
+              We also lease whole homes to organisations. Tell us the dates, the type of home and your budget, and we will
+              check the homes landlords offer us in {area.name}.{" "}
+              <Link href="/corporate-housing" className="font-medium text-gold-deep underline underline-offset-4 transition-colors hover:text-gold-dark">
+                See corporate housing
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
         {/* Related areas */}
         {(siblings.length > 0 || REGIONS.some((r) => r.slug !== area.slug)) && (
           <section className="bg-cream px-4 py-12 sm:px-6">

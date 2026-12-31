@@ -1,10 +1,11 @@
 /**
- * Content for /need-homes: the page for organisations looking for homes to occupy.
+ * Content for /need-homes: the overview page for organisations looking for homes to occupy.
+ * The two focused pages it links to live in lib/occupier-pages.ts.
  * The FAQs feed both the page and its FAQPage schema, so the two can never drift apart.
  *
  * Content rules (keep them):
- * - This is the only page that speaks to occupiers. Landlord pages never describe who lives
- *   in the properties, so do not copy this wording across to them.
+ * - Only this page and the ones in lib/occupier-pages.ts speak to occupiers. Landlord pages never
+ *   describe who lives in the properties, so do not copy this wording across to them.
  * - Whole properties only, matching the stock landlords offer us. Never offer single rooms.
  * - No statistics, response times, reviews or example properties, and never say a home is
  *   available now. We look for a match among the homes landlords offer us.
@@ -16,7 +17,8 @@ import type { AreaFAQ } from "@/lib/areas"
 
 export const NEED_HOMES = {
   slug: "need-homes",
-  title: "Company Lets & Contractor Accommodation | Alali Homes",
+  name: "Homes for Organisations",
+  title: "Homes for Organisations | Company Lets | Alali Homes",
   description:
     "Whole homes for contractors, staff teams, councils, housing associations and charities. Tell us where, when and how long for, and we will look for a match.",
   eyebrow: "Company Lets for Organisations",
@@ -26,10 +28,10 @@ export const NEED_HOMES = {
 }
 
 export const WHO_WE_WORK_WITH = [
-  { title: "Companies and contractors", text: "Homes for staff and project teams." },
-  { title: "Relocation, insurance and booking companies", text: "Homes for the people you are placing." },
-  { title: "Councils", text: "Homes for individuals and families." },
-  { title: "Housing associations and charities", text: "Homes for your residents." },
+  { title: "Companies and contractors", text: "Homes for staff and project teams.", href: "/corporate-housing", link: "Corporate housing" },
+  { title: "Relocation, insurance and booking companies", text: "Homes for the people you are placing.", href: "/corporate-housing", link: "Housing for placements" },
+  { title: "Councils", text: "Homes for individuals and families.", href: "/housing-for-councils-and-charities", link: "Homes for councils" },
+  { title: "Housing associations and charities", text: "Homes for your residents.", href: "/housing-for-councils-and-charities", link: "Homes for your residents" },
 ]
 
 export const WHY_DIRECT_INTRO =

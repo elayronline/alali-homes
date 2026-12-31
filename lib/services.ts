@@ -16,7 +16,7 @@ export interface ServiceContent {
   h1: string
   h1Gold: string
   strap: string
-  /** Shown with a link to /need-homes, where organisations may arrive looking for a home. */
+  /** Shown with a link to /corporate-housing, where organisations may arrive looking for a home. */
   needHomesNote?: string
   intro: string[]
   points: { title: string; text: string }[]

@@ -25,18 +25,11 @@ export const metadata: Metadata = {
   title: page.title,
   description: page.description,
   keywords: [
+    "homes for organisations",
     "company lets for organisations",
-    "contractor accommodation",
-    "staff accommodation",
-    "worker accommodation",
-    "corporate housing",
-    "contractor housing",
-    "staff housing",
-    "homes for project teams",
-    "homes for councils",
-    "homes for housing associations",
-    "homes for charities",
+    "company let properties",
     "lease homes for staff",
+    "lease homes for residents",
     "Alali Homes",
   ],
   alternates: { canonical: url },
@@ -57,7 +50,7 @@ const breadcrumb = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-    { "@type": "ListItem", position: 2, name: page.eyebrow, item: url },
+    { "@type": "ListItem", position: 2, name: page.name, item: url },
   ],
 }
 
@@ -65,9 +58,9 @@ const service = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${url}#service`,
-  name: "Company Lets for Organisations",
-  alternateName: ["Contractor Accommodation", "Staff Accommodation", "Worker Accommodation", "Corporate Housing", "Homes for Organisations"],
-  serviceType: "Company lets and contractor accommodation",
+  name: page.name,
+  alternateName: ["Company Lets for Organisations"],
+  serviceType: "Homes leased to organisations",
   description: WHY_DIRECT_INTRO,
   url,
   provider: { "@id": `${SITE}/#organization` },
@@ -110,7 +103,7 @@ export default function NeedHomes() {
               <ol className="flex flex-wrap items-center gap-2">
                 <li><Link href="/" className="hover:text-gold-dark">Home</Link></li>
                 <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-charcoal">{page.eyebrow}</li>
+                <li aria-current="page" className="text-charcoal">{page.name}</li>
               </ol>
             </nav>
             <span className="eyebrow mt-8">{page.eyebrow}</span>
@@ -143,6 +136,9 @@ export default function NeedHomes() {
                 <div key={w.title} className="card p-7">
                   <h3 className="font-display text-lg font-semibold text-charcoal">{w.title}</h3>
                   <p className="mt-3 font-body text-[0.92rem] leading-[1.8] text-grey-600">{w.text}</p>
+                  <Link href={w.href} className="mt-4 inline-block font-body text-[0.88rem] font-medium text-gold-deep underline underline-offset-4 transition-colors hover:text-gold-dark">
+                    {w.link}
+                  </Link>
                 </div>
               ))}
             </div>
