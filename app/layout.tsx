@@ -106,7 +106,7 @@ const orgSchema = {
   },
   foundingDate: "2026-03-16",
   description:
-    "Guaranteed rent and corporate lettings company for landlords in London, the South East, the East of England, the South West, Wales, the Midlands, the North West, Yorkshire and the Humber, and the North East. We lease studios, 1 to 4+ bedroom houses and flats, HMOs of any size, blocks of flats and converted buildings on corporate leases, pay a fixed rent every month for the agreed lease term, and provide full property management and dedicated tenant support.",
+    "Guaranteed rent and corporate lettings company for landlords in London, the South East, the East of England, the South West, Wales, the Midlands, the North West, Yorkshire and the Humber, and the North East. We lease studios, 1 to 4+ bedroom houses and flats, HMOs of any size, blocks of flats and converted buildings on corporate leases, pay a fixed rent every month for the agreed lease term, and provide full property management and dedicated tenant support. We also provide whole homes to organisations on company lets, including contractor and staff accommodation.",
   url: "https://www.alalihomes.com",
   email: "info@alalihomes.com",
   telephone: "+442045158438",
@@ -149,6 +149,8 @@ const orgSchema = {
     "Guaranteed Rent",
     "Corporate Lets",
     "Company Lets",
+    "Contractor Accommodation",
+    "Staff Accommodation",
     "HMO Management",
     "HMO Licensing",
     "Property Management",
